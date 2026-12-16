@@ -8,19 +8,26 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.Autorenew
-import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Mosque
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.outlined.Autorenew
+import androidx.compose.material.icons.outlined.Mosque
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -33,10 +40,16 @@ import com.example.ui.DoaViewModel
 import com.example.ui.components.FontSizeDialog
 import com.example.ui.components.InfoDialog
 import com.example.ui.screens.*
-import com.example.ui.theme.Emerald800
-import com.example.ui.theme.Emerald900
-import com.example.ui.theme.GoldPrimary
 import com.example.ui.theme.MyApplicationTheme
+
+private data class BottomNavTab(
+    val route: String,
+    val label: String,
+    val selectedIcon: ImageVector,
+    val unselectedIcon: ImageVector,
+    val contentDescription: String,
+    val testTag: String
+)
 
 class MainActivity : ComponentActivity() {
 
@@ -108,7 +121,44 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
     val personalProfile by viewModel.personalProfile.collectAsStateWithLifecycle()
     val titipanDoaList by viewModel.titipanDoaList.collectAsStateWithLifecycle()
 
-    val mainBottomTabs = setOf("tab_doa", "tab_jama", "tab_tasbih", "tab_catatan")
+    val bottomTabs = remember {
+        listOf(
+            BottomNavTab(
+                route = "tab_doa",
+                label = "Manasik",
+                selectedIcon = Icons.AutoMirrored.Filled.MenuBook,
+                unselectedIcon = Icons.AutoMirrored.Outlined.MenuBook,
+                contentDescription = "Doa & Tata Cara Manasik",
+                testTag = "nav_tab_doa"
+            ),
+            BottomNavTab(
+                route = "tab_jama",
+                label = "Sholat",
+                selectedIcon = Icons.Filled.Mosque,
+                unselectedIcon = Icons.Outlined.Mosque,
+                contentDescription = "Sholat Jama', Qashar & Tayamum",
+                testTag = "nav_tab_jama"
+            ),
+            BottomNavTab(
+                route = "tab_tasbih",
+                label = "Thawaf",
+                selectedIcon = Icons.Filled.Autorenew,
+                unselectedIcon = Icons.Outlined.Autorenew,
+                contentDescription = "Hitung Putaran Thawaf, Sa'i & Tasbih",
+                testTag = "nav_tab_tasbih"
+            ),
+            BottomNavTab(
+                route = "tab_catatan",
+                label = "Catatan",
+                selectedIcon = Icons.Filled.Person,
+                unselectedIcon = Icons.Outlined.Person,
+                contentDescription = "Catatan, Profil Jamaah & Titipan Doa",
+                testTag = "nav_tab_catatan"
+            )
+        )
+    }
+
+    val mainBottomTabs = remember { bottomTabs.map { it.route }.toSet() }
     val showBottomBar = currentRoute in mainBottomTabs
 
     Scaffold(
@@ -118,125 +168,50 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
                     containerColor = MaterialTheme.colorScheme.surface,
                     tonalElevation = 8.dp
                 ) {
-                    NavigationBarItem(
-                        selected = currentRoute == "tab_doa",
-                        onClick = {
-                            if (currentRoute != "tab_doa") {
-                                navController.navigate("tab_doa") {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
+                    bottomTabs.forEach { tab ->
+                        val isSelected = currentRoute == tab.route
+                        NavigationBarItem(
+                            selected = isSelected,
+                            onClick = {
+                                if (currentRoute != tab.route) {
+                                    navController.navigate(tab.route) {
+                                        popUpTo(navController.graph.findStartDestination().id) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
                                     }
-                                    launchSingleTop = true
-                                    restoreState = true
                                 }
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.MenuBook,
-                                contentDescription = "Doa Manasik"
-                            )
-                        },
-                        label = { Text("Doa Manasik", fontWeight = if (currentRoute == "tab_doa") FontWeight.Bold else FontWeight.Normal) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = Color.White,
-                            selectedTextColor = Emerald800,
-                            indicatorColor = Emerald800,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        ),
-                        modifier = Modifier.testTag("nav_tab_doa")
-                    )
-
-                    NavigationBarItem(
-                        selected = currentRoute == "tab_jama",
-                        onClick = {
-                            if (currentRoute != "tab_jama") {
-                                navController.navigate("tab_jama") {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                imageVector = Icons.Default.Schedule,
-                                contentDescription = "Jama' Qashar"
-                            )
-                        },
-                        label = { Text("Jama' Qashar", fontWeight = if (currentRoute == "tab_jama") FontWeight.Bold else FontWeight.Normal) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = Color.White,
-                            selectedTextColor = Emerald800,
-                            indicatorColor = Emerald800,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        ),
-                        modifier = Modifier.testTag("nav_tab_jama")
-                    )
-
-                    NavigationBarItem(
-                        selected = currentRoute == "tab_tasbih",
-                        onClick = {
-                            if (currentRoute != "tab_tasbih") {
-                                navController.navigate("tab_tasbih") {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                imageVector = Icons.Default.Autorenew,
-                                contentDescription = "Hitung Thawaf"
-                            )
-                        },
-                        label = { Text("Hitung Thawaf", fontWeight = if (currentRoute == "tab_tasbih") FontWeight.Bold else FontWeight.Normal) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = Color.White,
-                            selectedTextColor = Emerald800,
-                            indicatorColor = Emerald800,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        ),
-                        modifier = Modifier.testTag("nav_tab_tasbih")
-                    )
-
-                    NavigationBarItem(
-                        selected = currentRoute == "tab_catatan",
-                        onClick = {
-                            if (currentRoute != "tab_catatan") {
-                                navController.navigate("tab_catatan") {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                imageVector = Icons.Default.Person,
-                                contentDescription = "Catatan & Doa"
-                            )
-                        },
-                        label = { Text("Catatan & Doa", fontWeight = if (currentRoute == "tab_catatan") FontWeight.Bold else FontWeight.Normal) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = Color.White,
-                            selectedTextColor = Emerald800,
-                            indicatorColor = Emerald800,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        ),
-                        modifier = Modifier.testTag("nav_tab_catatan")
-                    )
+                            },
+                            icon = {
+                                Icon(
+                                    imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
+                                    contentDescription = tab.contentDescription,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            },
+                            label = {
+                                Text(
+                                    text = tab.label,
+                                    fontSize = 11.sp,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis,
+                                    textAlign = TextAlign.Center
+                                )
+                            },
+                            alwaysShowLabel = true,
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                indicatorColor = MaterialTheme.colorScheme.primary,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            ),
+                            modifier = Modifier.testTag(tab.testTag)
+                        )
+                    }
                 }
             }
         }

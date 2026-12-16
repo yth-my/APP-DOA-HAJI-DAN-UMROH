@@ -7,7 +7,8 @@ data class Chapter(
     val subtitle: String,
     val iconName: String,
     val doaCount: Int,
-    val category: String = "Haji & Umroh"
+    val category: String = "Haji & Umroh",
+    val tataCara: List<String> = emptyList()
 )
 
 data class DoaItem(

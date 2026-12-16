@@ -146,6 +146,8 @@ class DoaViewModel(application: Application) : AndroidViewModel(application) {
         _showOnlySaved.value = !_showOnlySaved.value
         if (_showOnlySaved.value) {
             _selectedChapterFilterId.value = null
+            _searchQuery.value = ""
+            _searchResults.value = emptyList()
         }
     }
 
@@ -153,6 +155,8 @@ class DoaViewModel(application: Application) : AndroidViewModel(application) {
         _selectedChapterFilterId.value = chapterId
         if (chapterId != null) {
             _showOnlySaved.value = false
+            _searchQuery.value = ""
+            _searchResults.value = emptyList()
         }
     }
 

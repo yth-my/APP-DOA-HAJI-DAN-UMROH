@@ -547,7 +547,7 @@ fun TasbihScreen(
                                     )
                                     Text(
                                         text = if (currentPreset.id == "tawaf_7") "Doa Khusus Thawaf (Sapu Jagad, Maqam Ibrahim, dll)"
-                                        else "Doa Khusus Sa'i (Bukit Shafa, Lampu Hijau, dll)",
+                                        else "Doa Khusus Sa'i & Tahallul (Shafa, Lampu Hijau, Cukur Rambut)",
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface

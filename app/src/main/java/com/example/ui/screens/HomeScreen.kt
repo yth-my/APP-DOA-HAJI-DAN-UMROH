@@ -22,12 +22,14 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.example.R
 import com.example.data.model.Chapter
 import com.example.data.model.DoaItem
+import com.example.ui.components.ChapterTataCaraCard
 import com.example.ui.components.DoaCard
 import com.example.ui.theme.*
 
@@ -66,8 +68,13 @@ fun HomeScreen(
 ) {
     var showDaftarIsiDialog by remember { mutableStateOf(false) }
 
+    val selectedChapter = remember(chapters, selectedChapterId) {
+        chapters.find { it.id == selectedChapterId }
+    }
+
     // Filter displayed doas
     val displayedDoas = when {
+        searchQuery.isNotBlank() -> searchResults
         showOnlySaved -> allDoas.filter { bookmarkIds.contains(it.id) }
         selectedChapterId != null -> allDoas.filter { it.chapterId == selectedChapterId }
         else -> allDoas
@@ -170,6 +177,52 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column {
+                    // Search Bar
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = onSearchChange,
+                        placeholder = {
+                            Text(
+                                text = "Cari doa atau tata cara (misal: tahallul, wukuf, ihram)...",
+                                style = MaterialTheme.typography.bodySmall,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Search,
+                                contentDescription = "Cari Doa",
+                                tint = Emerald800
+                            )
+                        },
+                        trailingIcon = {
+                            if (searchQuery.isNotEmpty()) {
+                                IconButton(
+                                    onClick = { onSearchChange("") },
+                                    modifier = Modifier.testTag("btn_clear_search")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Clear,
+                                        contentDescription = "Hapus Pencarian"
+                                    )
+                                }
+                            }
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(14.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = Emerald800,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f)
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 2.dp)
+                            .testTag("search_doa_input")
+                    )
+
                     LazyRow(
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -181,6 +234,7 @@ fun HomeScreen(
                                 shape = RoundedCornerShape(10.dp),
                                 color = if (showOnlySaved) Emerald800 else MaterialTheme.colorScheme.surface,
                                 modifier = Modifier
+                                    .minimumInteractiveComponentSize()
                                     .border(
                                         width = 1.dp,
                                         color = if (showOnlySaved) Emerald800 else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
@@ -191,7 +245,7 @@ fun HomeScreen(
                                     .testTag("chip_saved")
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
@@ -215,11 +269,12 @@ fun HomeScreen(
                         item {
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
-                                color = if (selectedChapterId == null && !showOnlySaved) Emerald800 else MaterialTheme.colorScheme.surface,
+                                color = if (selectedChapterId == null && !showOnlySaved && searchQuery.isBlank()) Emerald800 else MaterialTheme.colorScheme.surface,
                                 modifier = Modifier
+                                    .minimumInteractiveComponentSize()
                                     .border(
                                         width = 1.dp,
-                                        color = if (selectedChapterId == null && !showOnlySaved) Emerald800 else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+                                        color = if (selectedChapterId == null && !showOnlySaved && searchQuery.isBlank()) Emerald800 else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
                                         shape = RoundedCornerShape(10.dp)
                                     )
                                     .clip(RoundedCornerShape(10.dp))
@@ -227,33 +282,34 @@ fun HomeScreen(
                                     .testTag("chip_daftar_isi")
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.MenuBook,
                                         contentDescription = null,
-                                        tint = if (selectedChapterId == null && !showOnlySaved) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        tint = if (selectedChapterId == null && !showOnlySaved && searchQuery.isBlank()) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Text(
-                                        text = "Daftar Isi",
+                                        text = "Daftar Isi (${chapters.size} Bab)",
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = if (selectedChapterId == null && !showOnlySaved) Color.White else MaterialTheme.colorScheme.onSurface
+                                        color = if (selectedChapterId == null && !showOnlySaved && searchQuery.isBlank()) Color.White else MaterialTheme.colorScheme.onSurface
                                     )
                                 }
                             }
                         }
 
-                        // Chapter Chips: [1. Keberangkatan], [2. Niat Ihram], etc.
+                        // Chapter Chips: [BAB I. ...], [BAB VIII. Tata Cara & Doa Tahallul], etc.
                         items(chapters) { chapter ->
                             val isSelected = selectedChapterId == chapter.id
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
                                 color = if (isSelected) Emerald800 else MaterialTheme.colorScheme.surface,
                                 modifier = Modifier
+                                    .minimumInteractiveComponentSize()
                                     .border(
                                         width = 1.dp,
                                         color = if (isSelected) Emerald800 else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
@@ -267,18 +323,19 @@ fun HomeScreen(
                                     .testTag("chip_chapter_${chapter.id}")
                             ) {
                                 Text(
-                                    text = "${chapter.romanNumber}. ${chapter.title.take(18)}...",
+                                    text = "${chapter.romanNumber}: ${chapter.title}",
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                     color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                                    maxLines = 1,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
                                 )
                             }
                         }
                     }
 
                     // Active Filter Indicator Banner
-                    if (showOnlySaved || selectedChapterId != null) {
+                    if (showOnlySaved || selectedChapterId != null || searchQuery.isNotBlank()) {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                         Row(
                             modifier = Modifier
@@ -288,23 +345,32 @@ fun HomeScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = if (showOnlySaved) "Menampilkan Doa Tersimpan (${displayedDoas.size})"
-                                else "Menampilkan: ${chapters.find { it.id == selectedChapterId }?.title ?: ""}",
+                                text = when {
+                                    searchQuery.isNotBlank() -> "Hasil Pencarian \"${searchQuery.trim()}\" (${displayedDoas.size})"
+                                    showOnlySaved -> "Menampilkan Doa Tersimpan (${displayedDoas.size})"
+                                    else -> "${selectedChapter?.romanNumber ?: ""}: ${selectedChapter?.title ?: ""}"
+                                },
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = Emerald800
+                                color = Emerald800,
+                                modifier = Modifier.weight(1f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
 
                             Text(
-                                text = "Reset Filter",
+                                text = "Reset",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = GoldDark,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier
+                                    .minimumInteractiveComponentSize()
                                     .clickable {
+                                        onSearchChange("")
+                                        if (showOnlySaved) onToggleShowOnlySaved()
                                         onSelectChapterFilter(null)
                                     }
-                                    .padding(4.dp)
+                                    .padding(horizontal = 8.dp, vertical = 6.dp)
                             )
                         }
                     }
@@ -316,9 +382,19 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp)
             ) {
+                // Tampilkan Panduan Tata Cara Bab ketika bab tertentu dipilih
+                if (selectedChapter != null && searchQuery.isBlank() && !showOnlySaved) {
+                    item(key = "tata_cara_${selectedChapter.id}") {
+                        ChapterTataCaraCard(
+                            chapter = selectedChapter,
+                            initiallyExpanded = true,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                        )
+                    }
+                }
 
-            // Empty state if needed
-            if (displayedDoas.isEmpty()) {
+                // Empty state if needed
+                if (displayedDoas.isEmpty()) {
                 item {
                     Card(
                         shape = RoundedCornerShape(16.dp),

@@ -186,6 +186,14 @@ object TasbihData {
                     arabic = "اللَّهُمَّ رَبَّنَا تَقَبَّلْ مِنَّا، وَعَافِنَا وَاعْفُ عَنَّا، وَعَلَى طَاعَتِكَ وَشُكْرِكَ أَعِنَّا، وَلَا تَكِلْنَا إِلَى أَنْفُسِنَا طَرْفَةَ عَيْنٍ. اللَّهُمَّ اخْتِمْ بِالصَّالِحَاتِ أَعْمَالَنَا، وَبَلِّغْنَا مِمَّا يُرْضِيكَ آمَالَنَا، وَتَوَفَّنَا مُسْلِمِينَ مُؤْمِنِينَ، يَا أَرْحَمَ الرَّاحِمِينَ.",
                     latin = "Allāhumma rabbanā taqabbal minnā, wa 'āfinā wa'fu 'annā, wa 'alā thā'atika wa syukrika a'innā, wa lā takilnā ilā anfusinā tharfata 'ain. Allāhumma-khtim bish-shālihāti a'mālanā, wa ballighnā mimmā yurdhīka āmālanā, wa tawaffanā muslimīna mu'minīn, yā arhamar-rāhimīn.",
                     translation = "Ya Allah Tuhan kami, terimalah amal dari kami, sehatkanlah kami, maafkanlah kesalahan kami, tolonglah kami untuk senantiasa taat dan bersyukur kepada-Mu, dan janganlah Engkau serahkan urusan kami kepada diri kami sendiri walau sekejap mata. Ya Allah sudahi segala amal kami dengan kebaikan saleh, sampaikanlah cita-cita kami yang Engkau ridai, dan wafatkanlah kami dalam keadaan berserah diri lagi beriman wahai Yang Maha Penyayang."
+                ),
+                PutaranDoa(
+                    putaranNumber = 0,
+                    title = "Doa Tahallul (Menggunting / Mencukur Rambut)",
+                    subDetail = "Dibaca di Bukit Marwah saat menggunting minimal 3 helai rambut (pria lebih utama gundul, wanita 1 ruas jari ± 2 cm)",
+                    arabic = "اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ. اللَّهُمَّ هَذِهِ نَاصِيَتِي فَتَقَبَّلْ مِنِّي وَاغْفِرْ لِي ذُنُوبِي. اللَّهُمَّ اغْفِرْ لِلْمُحَلِّقِينَ وَالْمُقَصِّرِينَ يَا وَاسِعَ الْمَغْفِرَةِ. الْحَمْدُ لِلَّهِ الَّذِي قَضَى عَنَّا مَنَاسِكَنَا.",
+                    latin = "Allāhu Akbar, Allāhu Akbar, Allāhu Akbar, wa lillāhil-hamd. Allāhumma hādzihī nāshiyatī fataqabbal minnī waghfir lī dzunūbī. Allāhummagh-fir lil-muhalliqīna wal-muqash-shirīna yā wāsi'al-maghfirah. Alhamdu lillāhil-ladzī qadhā 'annā manāsikanā.",
+                    translation = "Allah Maha Besar, Allah Maha Besar, Allah Maha Besar, segala puji bagi Allah. Ya Allah, inilah ubun-ubun rambutku, maka terimalah dariku dan ampunilah dosa-dosaku. Ya Allah, ampunilah orang-orang yang mencukur gundul rambutnya dan orang-orang yang memendekkan rambutnya, wahai Dzat Yang Maha Luas Ampunan-Nya. Segala puji bagi Allah yang telah menyelesaikan manasik kami."
                 )
             )
         ),

@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.model.Chapter
 import com.example.data.model.DoaItem
+import com.example.ui.components.ChapterTataCaraCard
 import com.example.ui.components.DoaCard
 import com.example.ui.theme.Emerald800
 import com.example.ui.theme.Emerald900
@@ -120,6 +121,11 @@ fun ChapterDetailScreen(
 
             item {
                 Spacer(modifier = Modifier.height(12.dp))
+                ChapterTataCaraCard(
+                    chapter = chapter,
+                    initiallyExpanded = true,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                )
             }
 
             items(doas) { doa ->

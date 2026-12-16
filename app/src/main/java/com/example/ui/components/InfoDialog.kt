@@ -105,7 +105,7 @@ fun InfoDialog(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
-                    text = "Aplikasi ini memuat seluruh bacaan doa, niat, talbiyah, sholat jama' qashar, dan putaran thawaf-sa'i 100% offline dengan font resmi LPMQ.",
+                    text = "Aplikasi ini memuat seluruh bacaan doa, niat, talbiyah, sholat jama' qashar, tata cara tayamum, dan putaran thawaf-sa'i 100% offline dengan font resmi LPMQ.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,

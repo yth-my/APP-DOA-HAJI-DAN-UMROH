@@ -9,11 +9,17 @@ object DoaDataSource {
         Chapter(
             id = "bab_1",
             romanNumber = "BAB I",
-            title = "Pendahuluan & Adab Berdoa",
-            subtitle = "Adab, keutamaan, dan waktu mustajab di Tanah Suci",
+            title = "Pendahuluan, Rukun & Adab",
+            subtitle = "Rukun & wajib haji-umrah, adab berdoa, larangan ihram",
             iconName = "menu_book",
-            doaCount = 4,
-            category = "Panduan"
+            doaCount = 6,
+            category = "Panduan",
+            tataCara = listOf(
+                "Rukun Umrah (wajib lengkap, tidak sah jika ditinggal): 1) Niat Ihram di Miqat, 2) Thawaf 7 putaran, 3) Sa'i 7 putaran antara Shafa-Marwah, 4) Tahallul (cukur/potong rambut), 5) Tertib.",
+                "Rukun Haji: 1) Ihram, 2) Wukuf di Arafah (9 Dzulhijjah), 3) Thawaf Ifadhah, 4) Sa'i, 5) Tahallul (cukur), 6) Tertib.",
+                "Wajib Haji (sah hajinya jika ditinggal namun wajib membayar dam): Ihram dari Miqat, Mabit di Muzdalifah, Mabit di Mina, Melontar Jumrah (Aqabah & hari Tasyriq), Menjauhi larangan ihram, dan Thawaf Wada'.",
+                "Haji Tamattu' (paling umum bagi jamaah Indonesia): Umrah terlebih dahulu (tahallul), lalu pada 8 Dzulhijjah berihram Haji lagi dari Makkah (wajib Dam Tamattu' menyembelih seekor kambing)."
+            )
         ),
         Chapter(
             id = "bab_2",
@@ -22,16 +28,27 @@ object DoaDataSource {
             subtitle = "Doa safar dari rumah hingga tiba di Tanah Suci",
             iconName = "flight_takeoff",
             doaCount = 10,
-            category = "Perjalanan"
+            category = "Perjalanan",
+            tataCara = listOf(
+                "Sebelum keluar rumah, mandi sunah, berwudhu, lalu kerjakan Salat Sunah Safar 2 rakaat (rakaat 1 Al-Kafirun, rakaat 2 Al-Ikhlas) dan baca doa safar.",
+                "Melangkah keluar pintu dengan kaki kanan sambil membaca doa keluar rumah dan berpamitan dengan memohon maaf kepada keluarga.",
+                "Selama di pesawat atau bus, manfaatkan keringanan Salat Jama' & Qashar serta Tayamum jika kesulitan berwudhu dengan air."
+            )
         ),
         Chapter(
             id = "bab_3",
             romanNumber = "BAB III",
-            title = "Niat Ihram",
-            subtitle = "Niat Umrah, Haji, Ifrad, Qiran, dan Isytirat",
+            title = "Niat & Tata Cara Ihram",
+            subtitle = "Mandi ihram, salat sunah ihram, niat di Miqat & larangan",
             iconName = "accessibility_new",
-            doaCount = 6,
-            category = "Ihram"
+            doaCount = 8,
+            category = "Ihram",
+            tataCara = listOf(
+                "Bersih diri: potong kuku, rapikan kumis/rambut sebelum ihram, lalu Mandi Sunah Ihram dan memakai wangi-wangian di badan (bukan di kain ihram).",
+                "Kenakan pakaian ihram: Pria memakai 2 helai kain putih tidak berjahit (menutup aurat bawah dan bahu) serta melepas celana dalam/peci; Wanita memakai busana muslimah menutup aurat (wajah & telapak tangan tetap terbuka, tanpa cadar dan sarung tangan).",
+                "Kerjakan Salat Sunah Ihram 2 rakaat sebelum berniat, lalu lafalkan Niat Umrah / Haji tepat saat berada di garis Miqat (Bir Ali, Yalamlam, Qarnul Manazil, atau di pesawat saat melintasi Miqat).",
+                "Setelah berniat ihram, berlaku larangan ihram: dilarang memakai wewangian, memotong kuku/rambut, membunuh hewan buruan, menikah/menikahkan, berbuat rafats/fusuq/jidal, dan bercumbu/hubungan suami-istri."
+            )
         ),
         Chapter(
             id = "bab_4",
@@ -40,70 +57,120 @@ object DoaDataSource {
             subtitle = "Bacaan Talbiyah, Salawat, dan doa sesudahnya",
             iconName = "record_voice_over",
             doaCount = 3,
-            category = "Dzikir"
+            category = "Dzikir",
+            tataCara = listOf(
+                "Mulai mengumandangkan Talbiyah segera setelah melafalkan niat ihram di Miqat hingga tiba di Masjidil Haram.",
+                "Pria disunnahkan membaca Talbiyah dengan suara lantang (jahr), sedangkan wanita cukup dengan suara lirih yang terdengar oleh dirinya sendiri.",
+                "Setiap selesai beberapa kali bacaan Talbiyah, sambung dengan bacaan Salawat kepada Nabi SAW serta doa memohon ridha Allah dan surga-Nya.",
+                "Waktu berhenti Talbiyah: bagi jamaah Umrah berhenti saat mulai Thawaf (di depan Hajar Aswad); bagi jamaah Haji berhenti saat mulai melempar Jumrah Aqabah pada 10 Dzulhijjah."
+            )
         ),
         Chapter(
             id = "bab_5",
             romanNumber = "BAB V",
-            title = "Doa di Makkah Al-Mukarramah",
-            subtitle = "Masuk kota, Masjidil Haram, melihat Ka'bah, Maqam Ibrahim",
+            title = "Doa di Makkah & Masjidil Haram",
+            subtitle = "Masuk kota, Masjidil Haram, Ka'bah, Hajar Aswad, Hijir Ismail",
             iconName = "mosque",
-            doaCount = 6,
-            category = "Makkah"
+            doaCount = 8,
+            category = "Makkah",
+            tataCara = listOf(
+                "Masuk ke Masjidil Haram dengan mendahulukan kaki kanan sambil membaca doa masuk masjid dan Babus Salam.",
+                "Saat pertama kali melihat Ka'bah, berhenti sejenak menghadap Ka'bah, angkat kedua tangan, baca doa melihat Ka'bah dan panjatkan doa hajat pribadi.",
+                "Untuk Hajar Aswad, apabila kondisi padat cukup menghadap dari garis batas coklat, melambaikan tangan kanan (istilam) tanpa berdesakan menyakiti jamaah lain, lalu mengecup tangan atau langsung berucap 'Bismillāhi wallāhu akbar'.",
+                "Hijir Ismail adalah bagian dari Ka'bah; bila ingin salat sunah di dalamnya (area di bawah Talang Emas/Mizab), pastikan dalam keadaan suci dan tertib."
+            )
         ),
         Chapter(
             id = "bab_6",
             romanNumber = "BAB VI",
-            title = "Doa Thawaf",
-            subtitle = "Putaran 1–7, sesudah tawaf, Maqam Ibrahim, dan air Zamzam",
+            title = "Tata Cara & Doa Thawaf",
+            subtitle = "Syarat thawaf, putaran 1–7, Sapu Jagad, Maqam Ibrahim & Zamzam",
             iconName = "sync",
-            doaCount = 10,
-            category = "Tawaf"
+            doaCount = 11,
+            category = "Tawaf",
+            tataCara = listOf(
+                "Syarat Thawaf: suci dari hadats kecil/besar dan najis (berwudhu), menutup aurat, posisi Ka'bah selalu berada di sebelah kiri badan, dan menuntaskan 7 putaran utuh berlawanan arah jarum jam.",
+                "Bagi pria pada Thawaf Umrah / Thawaf Qudum disunnahkan Idhthiba' (membuka bahu kanan dengan menyampirkan kain ihram di bawah ketiak kanan) serta Raml (berjalan cepat/lari kecil) pada putaran 1–3.",
+                "Setiap putaran dimulai dan diakhiri tepat sejajar garis Hajar Aswad. Saat melintasi antara Rukun Yamani dan Hajar Aswad, baca Doa Sapu Jagad ('Rabbanā ātinā fid-dunyā hasanah...').",
+                "Setelah 7 putaran, tutup bahu kanan (selesai idhthiba'), menuju belakang Maqam Ibrahim untuk Salat Sunah Thawaf 2 rakaat, berdoa di Multazam, lalu minum air Zamzam sambil menghadap Ka'bah."
+            )
         ),
         Chapter(
             id = "bab_7",
             romanNumber = "BAB VII",
-            title = "Doa Sa'i",
+            title = "Tata Cara & Doa Sa'i",
             subtitle = "Shafa dan Marwah, putaran 1–7, dan doa sesudahnya",
             iconName = "directions_walk",
             doaCount = 5,
-            category = "Sa'i"
+            category = "Sa'i",
+            tataCara = listOf(
+                "Sa'i dikerjakan setelah selesai melaksanakan Thawaf (tidak sah jika sebelum Thawaf). Dianjurkan dalam keadaan berwudhu meskipun tidak batal bila hadats kecil di tengah Sa'i.",
+                "Menuju Bukit Shafa, membaca ayat 'Innash-shafā wal-marwah...', menghadap Ka'bah, lalu bertakbir 3x dan berdoa di atas Bukit Shafa.",
+                "Berjalan dari Shafa ke Marwah dihitung 1 putaran, kembali dari Marwah ke Shafa dihitung putaran ke-2, demikian hingga berakhir di Bukit Marwah pada putaran ke-7.",
+                "Saat melewati dua pilar/lampu hijau (area lembah), pria disunnahkan berlari kecil sambil membaca doa ampunan, sedangkan wanita tetap berjalan biasa. Setelah putaran ke-7 di Marwah, baca doa selesai Sa'i lalu bersiap Tahallul."
+            )
         ),
         Chapter(
             id = "bab_8",
             romanNumber = "BAB VIII",
-            title = "Doa Tahallul",
-            subtitle = "Menggunting rambut dan doa sesudahnya",
+            title = "Tata Cara & Doa Tahallul",
+            subtitle = "Tahallul Umrah, Tahallul Awwal & Tsani, doa gunting rambut",
             iconName = "content_cut",
-            doaCount = 2,
-            category = "Tahallul"
+            doaCount = 4,
+            category = "Tahallul",
+            tataCara = listOf(
+                "Tahallul adalah tanda selesainya ibadah Umrah (setelah Sa'i di Bukit Marwah) atau pembebasan dari larangan ihram dalam ibadah Haji dengan mencukur atau menggunting rambut.",
+                "Tata cara bagi Pria: lebih utama mencukur habis seluruh rambut kepala (Halq/gundul) sesuai doa Rasulullah SAW, atau memendekkan (Qashr) minimal 3 helai rambut secara merata di beberapa sisi kepala.",
+                "Tata cara bagi Wanita: tidak boleh digundul; cukup mengumpulkan ujung rambutnya lalu dipotong sepanjang satu ruas jari (± 2 cm) secara tertutup oleh sesama wanita atau mahramnya.",
+                "Urutan pelaksanaan: pegang rambut kepala sambil membaca doa sebelum memotong rambut, ucapkan 'Allāhu Akbar 3x' dan doa menggunting rambut saat memotong, lalu tutup dengan doa setelah Tahallul.",
+                "Pada Haji: Tahallul Awwal tercapai setelah melaksanakan 2 dari 3 amalan (Lontar Jumrah Aqabah, Cukur/Tahallul, Thawaf Ifadhah) sehingga semua larangan ihram halal kecuali hubungan suami-istri. Tahallul Tsani tercapai setelah ketiga amalan tuntas."
+            )
         ),
         Chapter(
             id = "bab_9",
             romanNumber = "BAB IX",
-            title = "Arafah, Muzdalifah, & Mina",
-            subtitle = "Wukuf di Arafah, mabit Muzdalifah, dan melontar jumrah",
+            title = "Arafah, Muzdalifah, Mina & Qurban",
+            subtitle = "Wukuf, Mabit, Lontar Jumrah, Dam/Hadyu & Thawaf Ifadhah",
             iconName = "landscape",
-            doaCount = 5,
-            category = "Puncak Haji"
+            doaCount = 8,
+            category = "Puncak Haji",
+            tataCara = listOf(
+                "8 Dzulhijjah (Hari Tarwiyah): Mandi ihram, niat Haji dari hotel di Makkah (bagi Haji Tamattu'), lalu berangkat ke Mina/Arafah sambil memperbanyak Talbiyah.",
+                "9 Dzulhijjah (Wukuf di Arafah): Mulai tergelincir matahari (Dzuhur), dengarkan khutbah wukuf, kerjakan Salat Dzuhur & Ashar Jama' Taqdim Qashar, lalu perbanyak dzikir, istighfar, dan doa hingga Maghrib.",
+                "Malam 10 Dzulhijjah (Mabit di Muzdalifah): Berangkat setelah Maghrib menuju Muzdalifah, kerjakan Salat Maghrib & Isya Jama' Ta'khir, bermalam minimal lewat tengah malam, dan pungut kerikil (49 butir untuk Nafar Awwal atau 70 butir untuk Nafar Tsani).",
+                "10 Dzulhijjah (Hari Nahar di Mina & Makkah): Melontar Jumrah Aqabah 7 kerikil -> Menyembelih Hadyu/Dam -> Cukur/Tahallul Awwal -> Thawaf Ifadhah & Sa'i Haji -> Tahallul Tsani.",
+                "11–13 Dzulhijjah (Hari Tasyriq di Mina): Mabit di Mina setiap malam dan melontar 3 jumrah berurutan (Ula 7x, Wustha 7x, Aqabah 7x) setelah waktu Dzuhur. Setelah melontar Ula dan Wustha disunnahkan berhenti menghadap kiblat untuk berdoa panjang."
+            )
         ),
         Chapter(
             id = "bab_10",
             romanNumber = "BAB X",
-            title = "Doa Tawaf Wada'",
+            title = "Tata Cara & Doa Tawaf Wada'",
             subtitle = "Tawaf perpisahan dan pamitan dari Baitullah",
             iconName = "favorite",
             doaCount = 3,
-            category = "Tawaf"
+            category = "Tawaf",
+            tataCara = listOf(
+                "Tawaf Wada' adalah wajib haji sebagai penghormatan terakhir sebelum meninggalkan kota Makkah menuju tanah air atau Madinah.",
+                "Dikerjakan 7 putaran dalam keadaan suci (berwudhu) memakai pakaian biasa (bukan kain ihram), tanpa Idhthiba', tanpa Raml (lari kecil), dan tanpa Sa'i setelahnya.",
+                "Setelah 7 putaran, kerjakan salat sunah 2 rakaat di belakang Maqam Ibrahim, berdoa di Multazam agar diberi kesempatan kembali, lalu keluar masjid dengan melangkahkan kaki kiri.",
+                "Keringanan: Wanita yang sedang haid atau nifas gugur kewajiban Tawaf Wada'-nya dan tidak dikenakan dam; cukup berdoa di depan pintu Masjidil Haram."
+            )
         ),
         Chapter(
             id = "bab_11",
             romanNumber = "BAB XI",
             title = "Ziarah Madinah Al-Munawwarah",
-            subtitle = "Masuk Madinah, Nabawi, salam Rasulullah SAW, Raudhah",
+            subtitle = "Nabawi, salam Rasulullah SAW, Raudhah, Quba & Baqi'",
             iconName = "location_city",
-            doaCount = 8,
-            category = "Madinah"
+            doaCount = 9,
+            category = "Madinah",
+            tataCara = listOf(
+                "Perbanyak membaca salawat selama perjalanan menuju Madinah Al-Munawwarah serta jaga ketenangan dan adab di Kota Nabi SAW.",
+                "Masuk Masjid Nabawi dengan kaki kanan, salat sunah tahiyyatul masjid, lalu menuju Raudhah (sesuai jadwal izin/Tasrih Nusuk) untuk salat sunah dan berdoa dengan khusyuk.",
+                "Berziarah ke Makam Rasulullah SAW, Abu Bakar Ash-Shiddiq RA, dan Umar bin Khattab RA dengan suara lembut, santun, dan tidak mengangkat suara atau mengusap pagar makam.",
+                "Disunnahkan berwudhu dari hotel lalu menuju Masjid Quba untuk salat sunah 2 rakaat (bernilai pahala seperti satu kali Umrah), serta ziarah ke Makam Baqi' dan Jabal Uhud."
+            )
         ),
         Chapter(
             id = "bab_12",
@@ -112,7 +179,12 @@ object DoaDataSource {
             subtitle = "Perjalanan pulang, tiba di rumah, dan silaturahmi",
             iconName = "flight_land",
             doaCount = 3,
-            category = "Kepulangan"
+            category = "Kepulangan",
+            tataCara = listOf(
+                "Selama perjalanan pulang, perbanyak dzikir 'Āyibūna tā'ibūna 'ābidūna lirabbinā hāmidūn' sebagai wujud syukur atas selesainya manasik.",
+                "Setiba di daerah asal, disunnahkan singgah ke masjid terdekat atau di rumah untuk mengerjakan Salat Sunah Qudum (tiba dari safar) 2 rakaat sebelum menemui keluarga.",
+                "Sambut kerabat yang bersilaturahmi dengan keramahan, bagikan air Zamzam, dan saling mendoakan agar kemabruran haji/umrah terjaga sepanjang hayat."
+            )
         )
     )
 
@@ -170,6 +242,32 @@ object DoaDataSource {
             notes = "Dibaca secara berkala selama rangkaian manasik haji dan umrah.",
             category = "Haji & Umroh",
             recommendedCount = 3
+        ),
+        DoaItem(
+            id = "d1_5",
+            chapterId = "bab_1",
+            chapterTitle = "BAB I Pendahuluan, Rukun & Adab",
+            number = 5,
+            title = "Doa Memohon Kelancaran & Kemudahan Manasik Haji/Umrah",
+            arabic = "اللَّهُمَّ يَسِّرْ لَنَا أُمُورَنَا وَأَدَاءَ مَنَاسِكِنَا، وَتَقَبَّلْ مِنَّا حَجَّنَا وَعُمْرَتَنَا، وَاجْعَلْنَا مِنَ الْمَقْبُولِينَ وَالْمَغْفُورِينَ",
+            latin = "Allāhumma yassir lanā umūranā wa adā'a manāsikinā, wa taqabbal minnā hajjanā wa 'umratanā, waj'alnā minal-maqbūlīna wal-maghfūrīn.",
+            translation = "Ya Allah, mudahkanlah bagi kami segala urusan kami dan pelaksanaan manasik kami, terimalah haji dan umrah kami, serta jadikanlah kami termasuk golongan orang-orang yang diterima amalannya dan diampuni dosanya.",
+            source = "Buku Panduan Doa Manasik Haji",
+            notes = "Tiga cara pelaksanaan Haji: 1) Haji Tamattu' (Umrah dahulu lalu Haji, wajib dam), 2) Haji Ifrad (Haji dahulu baru Umrah, tidak wajib dam), 3) Haji Qiran (Niat Haji & Umrah sekaligus, wajib dam).",
+            category = "Panduan"
+        ),
+        DoaItem(
+            id = "d1_6",
+            chapterId = "bab_1",
+            chapterTitle = "BAB I Pendahuluan, Rukun & Adab",
+            number = 6,
+            title = "Doa Menjaga Diri dari Larangan Ihram & Kesia-siaan",
+            arabic = "فَمَنْ فَرَضَ فِيهِنَّ الْحَجَّ فَلَا رَفَثَ وَلَا فُسُوقَ وَلَا جِدَالَ فِي الْحَجِّ. اللَّهُمَّ احْفَظْنَا مِنْ جَمِيعِ الْمَحْظُورَاتِ وَالْمُخَالَفَاتِ",
+            latin = "Faman faradha fīhinnal-hajja falā rafatsa wa lā fusūqa wa lā jidāla fil-hajj. Allāhummah-fazhnā min jamī'il-mahzhūrāti wal-mukhālafāt.",
+            translation = "Barangsiapa yang menetapkan niatnya dalam bulan itu akan mengerjakan haji, maka tidak boleh rafats (berkata kotor/bercumbu), berbuat fasik, dan berbantah-bantahan di dalam masa mengerjakan haji (QS. Al-Baqarah: 197). Ya Allah, peliharalah kami dari segala larangan dan pelanggaran ihram.",
+            source = "QS. Al-Baqarah: 197",
+            notes = "Larangan ihram: memakai pakaian berjahit/penutup kepala (pria), cadar/sarung tangan (wanita), wewangian, memotong rambut/kuku, memburu hewan darat, akad nikah, serta hubungan suami-istri.",
+            category = "Panduan"
         ),
 
         // ================= BAB II =================
@@ -306,10 +404,36 @@ object DoaDataSource {
 
         // ================= BAB III =================
         DoaItem(
+            id = "d3_0",
+            chapterId = "bab_3",
+            chapterTitle = "BAB III Niat & Tata Cara Ihram",
+            number = 1,
+            title = "Niat Mandi Sunah Ihram",
+            arabic = "نَوَيْتُ الْغُسْلَ لِلْإِحْرَامِ سُنَّةً لِلَّهِ تَعَالَى",
+            latin = "Nawaitul-ghusla lil-ihrāmi sunnatan lillāhi ta'ālā.",
+            translation = "Aku berniat mandi sunah untuk ihram karena Allah Ta'ala.",
+            source = "Buku Panduan Doa Manasik Haji",
+            notes = "Dilaksanakan sebelum memakai pakaian ihram (di hotel Madinah/asrama haji/kamar mandi Miqat). Wanita yang sedang haid atau nifas tetap disunnahkan mandi ihram sebelum berniat ihram.",
+            category = "Ihram"
+        ),
+        DoaItem(
+            id = "d3_0b",
+            chapterId = "bab_3",
+            chapterTitle = "BAB III Niat & Tata Cara Ihram",
+            number = 2,
+            title = "Niat Salat Sunah Ihram (2 Rakaat)",
+            arabic = "أُصَلِّي سُنَّةَ الْإِحْرَامِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",
+            latin = "Ushallī sunnatal-ihrāmi rak'ataini lillāhi ta'ālā.",
+            translation = "Aku berniat salat sunah ihram dua rakaat karena Allah Ta'ala.",
+            source = "Buku Panduan Doa Manasik Haji",
+            notes = "Dikerjakan setelah memakai pakaian ihram dan sebelum berniat ihram. Rakaat ke-1 membaca Surah Al-Kafirun, rakaat ke-2 membaca Surah Al-Ikhlas.",
+            category = "Ihram"
+        ),
+        DoaItem(
             id = "d3_1",
             chapterId = "bab_3",
-            chapterTitle = "BAB III Niat Ihram",
-            number = 1,
+            chapterTitle = "BAB III Niat & Tata Cara Ihram",
+            number = 3,
             title = "Niat Umrah",
             arabic = "لَبَّيْكَ اللَّهُمَّ عُمْرَةً\n(نَوَيْتُ الْعُمْرَةَ وَأَحْرَمْتُ بِهَا لِلَّهِ تَعَالَى)",
             latin = "Labbaikallāhumma 'umratan. (Nawaitul-'umrata wa ahramtu bihā lillāhi ta'ālā).",
@@ -321,8 +445,8 @@ object DoaDataSource {
         DoaItem(
             id = "d3_2",
             chapterId = "bab_3",
-            chapterTitle = "BAB III Niat Ihram",
-            number = 2,
+            chapterTitle = "BAB III Niat & Tata Cara Ihram",
+            number = 4,
             title = "Niat Haji (Haji Tamattu')",
             arabic = "لَبَّيْكَ اللَّهُمَّ حَجًّا\n(نَوَيْتُ الْحَجَّ وَأَحْرَمْتُ بِهِ لِلَّهِ تَعَالَى)",
             latin = "Labbaikallāhumma hajjan. (Nawaitul-hajja wa ahramtu bihī lillāhi ta'ālā).",
@@ -334,8 +458,8 @@ object DoaDataSource {
         DoaItem(
             id = "d3_3",
             chapterId = "bab_3",
-            chapterTitle = "BAB III Niat Ihram",
-            number = 3,
+            chapterTitle = "BAB III Niat & Tata Cara Ihram",
+            number = 5,
             title = "Niat Haji Ifrad",
             arabic = "نَوَيْتُ الْحَجَّ وَأَحْرَمْتُ بِهِ لِلَّهِ تَعَالَى، لَبَّيْكَ اللَّهُمَّ حَجًّا",
             latin = "Nawaitul-hajja wa ahramtu bihī lillāhi ta'ālā, labbaikallāhumma hajjan.",
@@ -347,8 +471,8 @@ object DoaDataSource {
         DoaItem(
             id = "d3_4",
             chapterId = "bab_3",
-            chapterTitle = "BAB III Niat Ihram",
-            number = 4,
+            chapterTitle = "BAB III Niat & Tata Cara Ihram",
+            number = 6,
             title = "Niat Haji Qiran",
             arabic = "نَوَيْتُ الْحَجَّ وَالْعُمْرَةَ وَأَحْرَمْتُ بِهِمَا لِلَّهِ تَعَالَى، لَبَّيْكَ اللَّهُمَّ حَجًّا وَعُمْرَةً",
             latin = "Nawaitul-hajja wal-'umrata wa ahramtu bihimā lillāhi ta'ālā, labbaikallāhumma hajjan wa 'umratan.",
@@ -360,8 +484,8 @@ object DoaDataSource {
         DoaItem(
             id = "d3_5",
             chapterId = "bab_3",
-            chapterTitle = "BAB III Niat Ihram",
-            number = 5,
+            chapterTitle = "BAB III Niat & Tata Cara Ihram",
+            number = 7,
             title = "Niat Ihram dengan Isytirat (Untuk Jamaah Lemah/Sakit/Lansia)",
             arabic = "نَوَيْتُ الْعُمْرَةَ وَأَحْرَمْتُ بِهَا لِلَّهِ تَعَالَى، فَإِنْ حَبَسَنِي حَابِسٌ فَمَحِلِّي حَيْثُ حَبَسْتَنِي",
             latin = "Nawaitul-'umrata (awil-hajja) wa ahramtu bihā lillāhi ta'ālā, fa in habasanī hābisun famahallī haitsu habastanī.",
@@ -373,8 +497,8 @@ object DoaDataSource {
         DoaItem(
             id = "d3_6",
             chapterId = "bab_3",
-            chapterTitle = "BAB III Niat Ihram",
-            number = 6,
+            chapterTitle = "BAB III Niat & Tata Cara Ihram",
+            number = 8,
             title = "Doa Setelah Berihram",
             arabic = "اللَّهُمَّ أُحَرِّمُ لَكَ شَعْرِي وَبَشَرِي وَجَسَدِي وَجَمِيعَ جَوَارِحِي مِنْ كُلِّ شَيْءٍ حَرَّمْتَهُ عَلَى الْمُحْرِمِ، أَبْتَغِي بِذَلِكَ وَجْهَكَ الْكَرِيمَ يَا رَبَّ الْعَالَمِينَ",
             latin = "Allāhumma uharrimu laka sya'rī wa basyarī wa jasadī wa jamī'a jawārihī min kulli syai'in harramtahū 'alal-muhrim, abtaghī bidzālika wajhakal-karīma yā rabbal-'ālamīn.",
@@ -505,12 +629,52 @@ object DoaDataSource {
             notes = "Dibaca saat mendekat atau melintasi arah Maqam Ibrahim menuju rukun Hajar Aswad.",
             category = "Makkah"
         ),
+        DoaItem(
+            id = "d5_7",
+            chapterId = "bab_5",
+            chapterTitle = "BAB V Doa di Makkah & Masjidil Haram",
+            number = 7,
+            title = "Doa Istilam / Menghadap Hajar Aswad",
+            arabic = "بِسْمِ اللَّهِ، وَاللَّهُ أَكْبَرُ، اللَّهُمَّ إِيمَانًا بِكَ وَتَصْدِيقًا بِكِتَابِكَ وَوَفَاءً بِعَهْدِكَ وَاتِّبَاعًا لِسُنَّةِ نَبِيِّكَ مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+            latin = "Bismillāhi wallāhu akbar, Allāhumma īmānan bika wa tashdīqan bikitābika wa wafā'an bi'ahdika wattibā'an lisunnati nabiyyika Muhammadin shallallāhu 'alaihi wa sallam.",
+            translation = "Dengan nama Allah dan Allah Maha Besar. Ya Allah, karena beriman kepada-Mu, membenarkan kitab-Mu, memenuhi janji-Mu, dan mengikuti sunnah Nabi-Mu Muhammad SAW.",
+            source = "HR. Bukhari & Baihaqi",
+            notes = "Bila tidak dapat mencium/menyentuh langsung karena padat, cukup menghadap Hajar Aswad, mengangkat telapak tangan kanan ke arahnya (istilam), lalu mengecup tangan tanpa menyakiti sesama jamaah.",
+            category = "Makkah"
+        ),
+        DoaItem(
+            id = "d5_8",
+            chapterId = "bab_5",
+            chapterTitle = "BAB V Doa di Makkah & Masjidil Haram",
+            number = 8,
+            title = "Doa di Hijir Ismail (Di Bawah Talang Emas / Mizab)",
+            arabic = "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَنَعِيمَهَا وَمَا يُقَرِّبُنِي إِلَيْهَا مِنْ قَوْلٍ أَوْ فِعْلٍ أَوْ عَمَلٍ، وَأَعُوذُ بِكَ مِنَ النَّارِ وَمَا يُقَرِّبُنِي إِلَيْهَا مِنْ قَوْلٍ أَوْ فِعْلٍ أَوْ عَمَلٍ",
+            latin = "Allāhumma innī as'alukal-jannata wa na'īmahā wa mā yuqarribunī ilaihā min qaulin aw fi'lin aw 'amal, wa a'ūdzu bika minan-nāri wa mā yuqarribunī ilaihā min qaulin aw fi'lin aw 'amal.",
+            translation = "Ya Allah, sesungguhnya aku memohon kepada-Mu surga beserta kenikmatannya serta segala ucapan, perbuatan, dan amal yang mendekatkanku kepadanya. Dan aku berlindung kepada-Mu dari api neraka serta segala ucapan, perbuatan, dan amal yang mendekatkanku kepadanya.",
+            source = "Buku Panduan Doa Manasik Haji",
+            notes = "Hijir Ismail termasuk bagian dari Ka'bah. Di bawah Talang Emas (Mizab Ar-Rahmah) adalah salah satu tempat paling mustajab untuk salat sunah mutlak dan berdoa (dikerjakan di luar waktu Thawaf).",
+            category = "Makkah"
+        ),
 
         // ================= BAB VI =================
         DoaItem(
+            id = "d6_0",
+            chapterId = "bab_6",
+            chapterTitle = "BAB VI Tata Cara & Doa Thawaf",
+            number = 0,
+            title = "Doa Antara Rukun Yamani & Hajar Aswad (Sapu Jagad)",
+            arabic = "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ، وَأَدْخِلْنَا الْجَنَّةَ مَعَ الْأَبْرَارِ، يَا عَزِيزُ يَا غَفَّارُ يَا رَبَّ الْعَالَمِينَ",
+            latin = "Rabbanā ātinā fid-dunyā hasanah, wa fil-ākhirati hasanah, wa qinā 'adzāban-nār, wa adkhilnal-jannata ma'al-abrār, yā 'azīzu yā ghaffāru yā rabbal-'ālamīn.",
+            translation = "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari siksa api neraka. Masukkanlah kami ke dalam surga bersama orang-orang yang berbakti, wahai Dzat Yang Maha Perkasa, Maha Pengampun, Tuhan semesta alam.",
+            source = "HR. Abu Dawud & Ahmad (Sunnah Nabi SAW)",
+            notes = "Dibaca secara khusus di setiap putaran thawaf (putaran 1 sampai 7) ketika melintasi antara Rukun Yamani hingga garis Hajar Aswad.",
+            category = "Tawaf",
+            recommendedCount = 7
+        ),
+        DoaItem(
             id = "d6_1",
             chapterId = "bab_6",
-            chapterTitle = "BAB VI Doa Thawaf",
+            chapterTitle = "BAB VI Tata Cara & Doa Thawaf",
             number = 1,
             title = "Doa Thawaf Putaran Pertama",
             arabic = "بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ، سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ. اللَّهُمَّ إِيمَانًا بِكَ وَتَصْدِيقًا بِكِتَابِكَ وَوَفَاءً بِعَهْدِكَ وَاتِّبَاعًا لِسُنَّةِ نَبِيِّكَ مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
@@ -711,27 +875,53 @@ object DoaDataSource {
         DoaItem(
             id = "d8_1",
             chapterId = "bab_8",
-            chapterTitle = "BAB VIII Doa Tahallul",
+            chapterTitle = "BAB VIII Tata Cara & Doa Tahallul",
             number = 1,
-            title = "Doa Menggunting / Mencukur Rambut",
-            arabic = "اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ. اللَّهُمَّ هَذِهِ نَاصِيَتِي فَتَقَبَّلْ مِنِّي وَاغْفِرْ لِي ذُنُوبِي. اللَّهُمَّ اغْفِرْ لِلْمُحَلِّقِينَ وَالْمُقَصِّرِينَ",
-            latin = "Allāhu Akbar, Allāhu Akbar, Allāhu Akbar, wa lillāhil-hamd. Allāhumma hādzihī nāshiyatī fataqabbal minnī waghfir lī dzunūbī. Allāhummagh-fir lil-muhalliqīna wal-muqash-shirīn.",
-            translation = "Allah Maha Besar, Allah Maha Besar, Allah Maha Besar, segala puji bagi Allah. Ya Allah, inilah ubun-ubun rambutku, maka terimalah dariku dan ampunilah dosa-dosaku. Ya Allah, ampunilah orang-orang yang mencukur gundul rambutnya dan orang-orang yang memendekkan rambutnya.",
-            source = "HR. Bukhari & Muslim",
-            notes = "Bagi laki-laki lebih utama mencukur habis (tahalluq/gundul) atau memendekkan minimal 3 helai rambut. Bagi wanita cukup memotong ujung rambut sepanjang satu ruas jari (± 2 cm).",
+            title = "Doa Sebelum / Saat Memegang Rambut Hendak Tahallul",
+            arabic = "اللَّهُمَّ أَثْبِتْ لِي بِكُلِّ شَعْرَةٍ حَسَنَةً، وَامْحُ عَنِّي بِهَا سَيِّئَةً، وَارْفَعْ لِي بِهَا دَرَجَةً عِنْدَكَ، وَاجْعَلْ لِي بِكُلِّ شَعْرَةٍ نُورًا يَوْمَ الْقِيَامَةِ",
+            latin = "Allāhumma atsbit lī bikulli sya'ratin hasanah, wamhu 'annī bihā sayyi'ah, warfa' lī bihā darajatan 'indak, waj'al lī bikulli sya'ratin nūran yaumal-qiyāmah.",
+            translation = "Ya Allah, tetapkanlah bagiku dengan setiap helai rambut (yang kugunting/kucukur) satu kebaikan, hapuskanlah dariku satu keburukan, angkatlah derajatku di sisi-Mu, dan jadikanlah setiap helai rambutku sebagai cahaya bagiku di hari kiamat kelak.",
+            source = "HR. Ibnu Hibban & Thabrani (Fadhilah Mencukur Rambut)",
+            notes = "Dibaca saat memegang ujung rambut sebelum mulai menggunting atau mencukur rambut sebagai tanda Tahallul.",
             category = "Tahallul"
         ),
         DoaItem(
             id = "d8_2",
             chapterId = "bab_8",
-            chapterTitle = "BAB VIII Doa Tahallul",
+            chapterTitle = "BAB VIII Tata Cara & Doa Tahallul",
             number = 2,
-            title = "Doa Setelah Selesai Menggunting Rambut",
+            title = "Doa Menggunting / Mencukur Rambut (Tahallul)",
+            arabic = "اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ. اللَّهُمَّ هَذِهِ نَاصِيَتِي فَتَقَبَّلْ مِنِّي وَاغْفِرْ لِي ذُنُوبِي. اللَّهُمَّ اغْفِرْ لِلْمُحَلِّقِينَ وَالْمُقَصِّرِينَ يَا وَاسِعَ الْمَغْفِرَةِ",
+            latin = "Allāhu Akbar, Allāhu Akbar, Allāhu Akbar, wa lillāhil-hamd. Allāhumma hādzihī nāshiyatī fataqabbal minnī waghfir lī dzunūbī. Allāhummagh-fir lil-muhalliqīna wal-muqash-shirīna yā wāsi'al-maghfirah.",
+            translation = "Allah Maha Besar, Allah Maha Besar, Allah Maha Besar, segala puji bagi Allah. Ya Allah, inilah ubun-ubun rambutku, maka terimalah ibadahku dan ampunilah dosa-dosaku. Ya Allah, ampunilah orang-orang yang mencukur habis (gundul) rambutnya dan orang-orang yang memendekkan rambutnya, wahai Dzat Yang Maha Luas Ampunan-Nya.",
+            source = "HR. Bukhari & Muslim",
+            notes = "Tata cara pria: dianjurkan mencukur habis (halq/gundul) karena Nabi SAW mendoakan pengampunan 3x untuk yang gundul dan 1x untuk yang memendekkan, atau memendekkan minimal 3 helai rambut merata di beberapa bagian kepala. Tata cara wanita: dilarang menggundul; cukup memotong ujung rambut sepanjang 1 ruas jari (± 2 cm) oleh sesama wanita atau mahram.",
+            category = "Tahallul"
+        ),
+        DoaItem(
+            id = "d8_3",
+            chapterId = "bab_8",
+            chapterTitle = "BAB VIII Tata Cara & Doa Tahallul",
+            number = 3,
+            title = "Doa Setelah Selesai Tahallul (Menggunting Rambut)",
             arabic = "الْحَمْدُ لِلَّهِ الَّذِي قَضَى عَنَّا مَنَاسِكَنَا. اللَّهُمَّ زِدْنَا إِيمَانًا وَيَقِينًا وَعَوْنًا، وَاغْفِرْ لَنَا وَلِآبَائِنَا وَأُمَّهَاتِنَا وَلِجَمِيعِ الْمُسْلِمِينَ",
             latin = "Alhamdu lillāhil-ladzī qadhā 'annā manāsikanā. Allāhumma zidnā īmānan wa yaqīnan wa 'aunā, waghfir lanā wa li'ābā'inā wa ummahātinā wa lijamī'il-muslimīn.",
             translation = "Segala puji bagi Allah yang telah menyelesaikan manasik kami. Ya Allah, tambahkanlah bagi kami keimanan, keyakinan, dan pertolongan, serta ampunilah kami, ayah-ibu kami, dan segenap kaum muslimin.",
             source = "Buku Panduan Doa Manasik Haji",
-            notes = "Setelah tahallul ini, bagi jamaah umrah selesailah seluruh rangkaian ibadah umrah dan halal dari larangan ihram.",
+            notes = "Setelah tahallul ini, bagi jamaah umrah selesailah seluruh rangkaian ibadah umrah dan halal dari seluruh larangan ihram. Boleh melepas kain ihram dan mandi serta memakai wewangian kembali.",
+            category = "Tahallul"
+        ),
+        DoaItem(
+            id = "d8_4",
+            chapterId = "bab_8",
+            chapterTitle = "BAB VIII Tata Cara & Doa Tahallul",
+            number = 4,
+            title = "Panduan Tahallul Awwal & Tahallul Tsani (Haji)",
+            arabic = "ثُمَّ لْيَقْضُوا تَفَثَهُمْ وَلْيُوفُوا نُذُورَهُمْ وَلْيَطَّوَّفُوا بِالْبَيْتِ الْعَتِيقِ. اللَّهُمَّ تَقَبَّلْ مِنَّا تَحَلُّلَنَا وَتَمِّمْ حَجَّنَا",
+            latin = "Tsummal-yaqdhū tafatsahum wal-yūfū nudzūrahum wal-yaththawwafū bil-baitil-'atīq. Allāhumma taqabbal minnā tahallulanā wa tammim hajjanā.",
+            translation = "Kemudian, hendaklah mereka menghilangkan kotoran (yang ada di badan mereka: mencukur rambut/memotong kuku), menyempurnakan nazar-nazar mereka, dan melakukan thawaf sekeliling rumah tua (Baitullah) (QS. Al-Hajj: 29). Ya Allah, terimalah tahallul kami dan sempurnakanlah ibadah haji kami.",
+            source = "QS. Al-Hajj: 29 & Fiqih Manasik Haji",
+            notes = "Tahallul Haji ada 2 tahap: 1) Tahallul Awwal: terjadi setelah melakukan 2 dari 3 amalan (Lontar Jumrah Aqabah, Cukur/Gunting rambut, Thawaf Ifadhah), maka semua larangan ihram menjadi halal KECUALI hubungan suami-istri. 2) Tahallul Tsani: terjadi setelah ketiga amalan tuntas (termasuk Sa'i Haji), sehingga seluruh larangan ihram halal sepenuhnya.",
             category = "Tahallul"
         ),
 
@@ -801,6 +991,45 @@ object DoaDataSource {
             translation = "Ya Allah, tempat ini adalah Mina, maka karuniakanlah kepadaku kebaikan sebagaimana yang Engkau anugerahkan kepada para kekasih-Mu dan orang-orang yang taat kepada-Mu. Lindungilah aku dari segala bencana, wahai Yang Maha Pengasih. Ya Tuhan kami, berikanlah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami dari siksa api neraka.",
             source = "Buku Panduan Doa Manasik Haji",
             notes = "Mabit di tenda Mina pada tanggal 10, 11, 12 (Nafar Awwal) atau hingga 13 Dzulhijjah (Nafar Tsani).",
+            category = "Puncak Haji"
+        ),
+        DoaItem(
+            id = "d9_6",
+            chapterId = "bab_9",
+            chapterTitle = "BAB IX Arafah, Muzdalifah, Mina & Qurban",
+            number = 6,
+            title = "Doa Setelah Melontar Jumrah Ula & Wustha (Menghadap Kiblat)",
+            arabic = "الْحَمْدُ لِلَّهِ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ. اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، وَتَقَبَّلْ مِنِّي مَنَاسِكِي وَاجْعَلْ حَجِّي مَبْرُورًا",
+            latin = "Alhamdu lillāhi hamdan katsīran thayyiban mubārakan fīh. Allāhumma innī as'alukal-'afwa wal-'āfiyata fī dīnī wa dunyāya wa ahlī wa mālī, wa taqabbal minnī manāsikī waj'al hajjī mabrūrā.",
+            translation = "Segala puji bagi Allah dengan pujian yang banyak, baik, dan penuh keberkahan di dalamnya. Ya Allah, aku memohon kepada-Mu ampunan dan keselamatan dalam agamaku, duniaku, keluargaku, dan hartaku. Terimalah manasikku dan jadikanlah hajiku mabrur.",
+            source = "HR. Bukhari (Sunnah Nabi SAW di Jamarat)",
+            notes = "Sesuai sunnah, setelah melontar Jumrah Ula dan Jumrah Wustha pada hari Tasyriq, jamaah bergeser ke sisi jalan, menghadap kiblat, lalu mengangkat kedua tangan dan berdoa cukup lama. Khusus setelah Jumrah Aqabah tidak berhenti berdoa di tempat tersebut.",
+            category = "Puncak Haji"
+        ),
+        DoaItem(
+            id = "d9_7",
+            chapterId = "bab_9",
+            chapterTitle = "BAB IX Arafah, Muzdalifah, Mina & Qurban",
+            number = 7,
+            title = "Doa Menyembelih Hadyu / Dam / Qurban (10 Dzulhijjah)",
+            arabic = "بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ، اللَّهُمَّ هَذَا مِنْكَ وَلَكَ، اللَّهُمَّ تَقَبَّلْ مِنِّي كَمَا تَقَبَّلْتَ مِنْ إِبْرَاهِيمَ خَلِيلِكَ وَمُحَمَّدٍ نَبِيِّكَ",
+            latin = "Bismillāhi wallāhu akbar, Allāhumma hādzā minka wa lak, Allāhumma taqabbal minnī kamā taqabbalta min Ibrāhīma khalīlika wa Muhammadin nabiyyik.",
+            translation = "Dengan nama Allah dan Allah Maha Besar. Ya Allah, hewan kurban/dam ini berasal dari nikmat-Mu dan dipersembahkan untuk-Mu. Ya Allah, terimalah dariku sebagaimana Engkau menerima dari kekasih-Mu Nabi Ibrahim AS dan Nabi-Mu Muhammad SAW.",
+            source = "HR. Muslim & Abu Dawud",
+            notes = "Dibaca oleh jamaah Haji Tamattu' atau Qiran ketika menyembelih (atau saat berniat mewakilkan penyembelihan) hewan Dam/Hadyu pada 10 Dzulhijjah atau hari Tasyriq.",
+            category = "Puncak Haji"
+        ),
+        DoaItem(
+            id = "d9_8",
+            chapterId = "bab_9",
+            chapterTitle = "BAB IX Arafah, Muzdalifah, Mina & Qurban",
+            number = 8,
+            title = "Niat & Doa Thawaf Ifadhah (Rukun Haji)",
+            arabic = "اللَّهُمَّ إِنِّي أُرِيدُ طَوَافَ بَيْتِكَ الْحَرَامِ سَبْعَةَ أَشْوَاطٍ فَرْضَ الْحَجِّ لِلَّهِ تَعَالَى، فَيَسِّرْهُ لِي وَتَقَبَّلْهُ مِنِّي",
+            latin = "Allāhumma innī urīdu thawāfa baitikal-harāmi sab'ata asywāthin fardhal-hajji lillāhi ta'ālā, fayassirhu lī wa taqabbalhu minnī.",
+            translation = "Ya Allah, sesungguhnya aku berniat melakukan thawaf mengelilingi Baitullah-Mu yang suci sebanyak tujuh putaran sebagai fardhu rukun haji karena Allah Ta'ala, maka mudahkanlah bagiku dan terimalah dariku.",
+            source = "Fiqih Manasik Haji",
+            notes = "Thawaf Ifadhah adalah rukun haji yang dilaksanakan mulai lewat tengah malam 10 Dzulhijjah atau pada hari Tasyriq setelah dari Mina. Diikuti Sa'i Haji bagi jamaah Tamattu' (bila belum Sa'i haji) untuk menuntaskan Tahallul Tsani.",
             category = "Puncak Haji"
         ),
 
@@ -948,6 +1177,19 @@ object DoaDataSource {
             translation = "Ya Allah, janganlah Engkau jadikan ziarah ini sebagai kunjungan terakhir kami ke tanah haram Nabi-Mu SAW. Mudahkanlah bagiku jalan untuk kembali mengunjunginya dengan mudah, dan anugerahilah aku di dalamnya syafaat Nabi-Mu Muhammad SAW.",
             source = "Buku Panduan Doa Manasik Haji",
             notes = "Dibaca saat hendak berangkat menuju bandara meninggalkan kota Madinah.",
+            category = "Madinah"
+        ),
+        DoaItem(
+            id = "d11_9",
+            chapterId = "bab_11",
+            chapterTitle = "BAB XI Ziarah Madinah Al-Munawwarah",
+            number = 9,
+            title = "Doa Ziarah & Salat Sunah di Masjid Quba",
+            arabic = "اللَّهُمَّ إِنَّ هَذَا مَسْجِدٌ أُسِّسَ عَلَى التَّقْوَى مِنْ أَوَّلِ يَوْمٍ، اللَّهُمَّ طَهِّرْ قَلْبِي وَتَقَبَّلْ صَلَاتِي وَارْزُقْنِي أَجْرَ عُمْرَةٍ تَامَّةٍ",
+            latin = "Allāhumma inna hādzā masjidun ussisa 'alat-taqwā min awwali yaum. Allāhumma thahhir qalbī wa taqabbal shalātī warzuqnī ajra 'umratin tāmmah.",
+            translation = "Ya Allah, sesungguhnya masjid ini didirikan atas dasar takwa sejak hari pertama. Ya Allah, sucikanlah hatiku, terimalah salatku, dan karuniakanlah kepadaku pahala seperti menunaikan satu kali umrah yang sempurna.",
+            source = "HR. Ibnu Majah & Tirmidzi (Keutamaan Masjid Quba)",
+            notes = "Sabda Nabi SAW: 'Barangsiapa bersuci (berwudhu) dari rumahnya kemudian mendatangi Masjid Quba dan salat di dalamnya dua rakaat, maka baginya pahala seperti pahala Umrah.'",
             category = "Madinah"
         ),
 

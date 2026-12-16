@@ -30,14 +30,37 @@ class DoaRepository(
         return DoaDataSource.doas.find { it.id == doaId }
     }
 
+    private fun normalizeSearchText(text: String): String {
+        return text.lowercase()
+            .replace("'", "")
+            .replace("’", "")
+            .replace("ll", "l")
+            .replace("th", "t")
+            .replace("sh", "s")
+            .replace("dh", "d")
+            .replace("zh", "z")
+            .replace("kh", "k")
+            .replace("qashar", "qosor")
+            .replace("qasar", "qosor")
+            .replace("umrah", "umroh")
+            .replace("salat", "sholat")
+    }
+
     fun searchDoas(query: String): List<DoaItem> {
         if (query.isBlank()) return emptyList()
         val q = query.trim().lowercase()
-        return DoaDataSource.doas.filter {
-            it.title.lowercase().contains(q) ||
-            it.latin.lowercase().contains(q) ||
-            it.translation.lowercase().contains(q) ||
-            it.chapterTitle.lowercase().contains(q)
+        val qNorm = normalizeSearchText(q)
+        return DoaDataSource.doas.filter { item ->
+            item.title.lowercase().contains(q) ||
+            item.latin.lowercase().contains(q) ||
+            item.translation.lowercase().contains(q) ||
+            item.chapterTitle.lowercase().contains(q) ||
+            item.notes.lowercase().contains(q) ||
+            item.category.lowercase().contains(q) ||
+            normalizeSearchText(item.title).contains(qNorm) ||
+            normalizeSearchText(item.chapterTitle).contains(qNorm) ||
+            normalizeSearchText(item.notes).contains(qNorm) ||
+            normalizeSearchText(item.category).contains(qNorm)
         }
     }
 
