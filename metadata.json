@@ -1,0 +1,7 @@
+{
+  "name": "Doa Haji & Umroh",
+  "description": "Panduan offline doa dan dzikir manasik haji dan umroh premium dan lengkap KHM Annahdiyah dengan teks Arab, latin, terjemahan, dan tasbih.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
