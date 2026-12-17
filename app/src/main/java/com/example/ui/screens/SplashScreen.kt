@@ -111,14 +111,16 @@ fun SplashScreen(
                         .scale(scale)
                         .size(110.dp)
                         .clip(RoundedCornerShape(24.dp))
-                        .background(Emerald900)
+                        .background(Color(0xFF023B26))
                         .border(2.dp, GoldPrimary, RoundedCornerShape(24.dp))
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.img_kabah_icon),
+                        painter = painterResource(id = R.drawable.ic_launcher_art),
                         contentDescription = "Logo Ka'bah",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(6.dp)
                     )
                 }
 
