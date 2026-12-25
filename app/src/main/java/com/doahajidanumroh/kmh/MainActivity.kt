@@ -6,25 +6,33 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Mosque
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Autorenew
 import androidx.compose.material.icons.outlined.Mosque
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -44,6 +52,8 @@ import com.doahajidanumroh.kmh.ui.DoaViewModel
 import com.doahajidanumroh.kmh.ui.components.FontSizeDialog
 import com.doahajidanumroh.kmh.ui.components.InfoDialog
 import com.doahajidanumroh.kmh.ui.screens.*
+import com.doahajidanumroh.kmh.ui.theme.Emerald800
+import com.doahajidanumroh.kmh.ui.theme.GoldPrimary
 import com.doahajidanumroh.kmh.ui.theme.MyApplicationTheme
 
 private data class BottomNavTab(
@@ -125,6 +135,8 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
     val personalProfile by viewModel.personalProfile.collectAsStateWithLifecycle()
     val titipanDoaList by viewModel.titipanDoaList.collectAsStateWithLifecycle()
 
+    // Urutan menu bawah: Manasik, Thawaf, Cek Porsi (tengah, tombol
+    // melingkar mengambang), Doa Pilihan, Catatan.
     val bottomTabs = remember {
         listOf(
             BottomNavTab(
@@ -136,20 +148,28 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
                 testTag = "nav_tab_doa"
             ),
             BottomNavTab(
-                route = "tab_jama",
-                label = "Doa Pilihan",
-                selectedIcon = Icons.Filled.Mosque,
-                unselectedIcon = Icons.Outlined.Mosque,
-                contentDescription = "Doa Pilihan termasuk Al-Khulashoh",
-                testTag = "nav_tab_jama"
-            ),
-            BottomNavTab(
                 route = "tab_tasbih",
                 label = "Thawaf",
                 selectedIcon = Icons.Filled.Autorenew,
                 unselectedIcon = Icons.Outlined.Autorenew,
                 contentDescription = "Hitung Putaran Thawaf, Sa'i & Tasbih",
                 testTag = "nav_tab_tasbih"
+            ),
+            BottomNavTab(
+                route = "tab_cek_porsi",
+                label = "Cek Porsi",
+                selectedIcon = Icons.Filled.Search,
+                unselectedIcon = Icons.Filled.Search,
+                contentDescription = "Cek Nomor Porsi Haji",
+                testTag = "nav_tab_cek_porsi"
+            ),
+            BottomNavTab(
+                route = "tab_jama",
+                label = "Doa Pilihan",
+                selectedIcon = Icons.Filled.Mosque,
+                unselectedIcon = Icons.Outlined.Mosque,
+                contentDescription = "Doa Pilihan termasuk Al-Khulashoh",
+                testTag = "nav_tab_jama"
             ),
             BottomNavTab(
                 route = "tab_catatan",
@@ -162,10 +182,63 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
         )
     }
 
+    fun navigateToTab(route: String) {
+        if (currentRoute != route) {
+            navController.navigate(route) {
+                popUpTo(navController.graph.findStartDestination().id) {
+                    saveState = true
+                }
+                launchSingleTop = true
+                restoreState = true
+            }
+        }
+    }
+
     val mainBottomTabs = remember { bottomTabs.map { it.route }.toSet() }
     val showBottomBar = currentRoute in mainBottomTabs
 
     Scaffold(
+        floatingActionButtonPosition = FabPosition.Center,
+        floatingActionButton = {
+            if (showBottomBar) {
+                val cekPorsiSelected = currentRoute == "tab_cek_porsi"
+                // Tombol tengah melingkar agak besar, mengambang menonjol
+                // ke atas dari bottom bar; labelnya di bawah lingkaran.
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.offset(y = 34.dp)
+                ) {
+                    Surface(
+                        onClick = { navigateToTab("tab_cek_porsi") },
+                        shape = CircleShape,
+                        color = if (cekPorsiSelected) GoldPrimary else Emerald800,
+                        contentColor = Color.White,
+                        shadowElevation = 8.dp,
+                        border = BorderStroke(4.dp, MaterialTheme.colorScheme.surface),
+                        modifier = Modifier
+                            .size(60.dp)
+                            .testTag("nav_tab_cek_porsi")
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Filled.Search,
+                                contentDescription = "Cek Nomor Porsi Haji",
+                                modifier = Modifier.size(28.dp)
+                            )
+                        }
+                    }
+                    Text(
+                        text = "Cek Porsi",
+                        fontSize = 10.sp,
+                        fontWeight = if (cekPorsiSelected) FontWeight.Bold else FontWeight.Medium,
+                        color = if (cekPorsiSelected) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                }
+            }
+        },
         bottomBar = {
             if (showBottomBar) {
                 // Tinggi 66.dp hanya untuk isi menu; inset navigation bar sistem
@@ -180,19 +253,30 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
                 ) {
                     bottomTabs.forEach { tab ->
                         val isSelected = currentRoute == tab.route
+                        if (tab.route == "tab_cek_porsi") {
+                            // Ruang kosong di tengah untuk tombol melingkar
+                            // mengambang (labelnya digambar tombol itu sendiri).
+                            NavigationBarItem(
+                                selected = false,
+                                onClick = { navigateToTab(tab.route) },
+                                icon = { Box(modifier = Modifier.size(21.dp)) },
+                                label = {
+                                    Text(
+                                        text = "",
+                                        fontSize = 10.sp,
+                                        maxLines = 1
+                                    )
+                                },
+                                alwaysShowLabel = true,
+                                colors = NavigationBarItemDefaults.colors(
+                                    indicatorColor = Color.Transparent
+                                )
+                            )
+                            return@forEach
+                        }
                         NavigationBarItem(
                             selected = isSelected,
-                            onClick = {
-                                if (currentRoute != tab.route) {
-                                    navController.navigate(tab.route) {
-                                        popUpTo(navController.graph.findStartDestination().id) {
-                                            saveState = true
-                                        }
-                                        launchSingleTop = true
-                                        restoreState = true
-                                    }
-                                }
-                            },
+                            onClick = { navigateToTab(tab.route) },
                             icon = {
                                 Icon(
                                     imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
@@ -298,6 +382,10 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
                         }
                     }
                 )
+            }
+
+            composable("tab_cek_porsi") {
+                CekPorsiScreen()
             }
 
             composable("tab_catatan") {
