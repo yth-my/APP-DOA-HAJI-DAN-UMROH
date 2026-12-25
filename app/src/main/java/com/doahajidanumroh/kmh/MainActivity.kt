@@ -171,6 +171,7 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
                 // Tinggi 66.dp hanya untuk isi menu; inset navigation bar sistem
                 // ditambahkan di luarnya agar menu tidak terpotong saat edge-to-edge.
                 val navigationBarBottomPadding =
+                    WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
                 NavigationBar(
                     containerColor = MaterialTheme.colorScheme.surface,
                     tonalElevation = 3.dp,
