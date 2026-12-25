@@ -64,7 +64,8 @@ fun HomeScreen(
     getAudioDuration: (String) -> String = { "0:45" },
     onOpenFontSizeDialog: () -> Unit,
     onToggleDarkMode: () -> Unit,
-    onOpenInfoDialog: () -> Unit
+    onOpenInfoDialog: () -> Unit,
+    onChapterClick: (String) -> Unit = {}
 ) {
     var showDaftarIsiDialog by remember { mutableStateOf(false) }
 
@@ -88,18 +89,18 @@ fun HomeScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        // Ka'bah App Icon in Green rounded frame (like screenshot)
+                        // Ikon sama dengan ikon aplikasi (launcher), latar putih
                         Box(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
                                 .size(40.dp)
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(Emerald800)
+                                .background(Color.White)
                                 .border(1.dp, GoldPrimary, RoundedCornerShape(10.dp))
                         ) {
                             Image(
-                                painter = painterResource(id = R.drawable.img_kabah_icon),
-                                contentDescription = "Logo Ka'bah",
+                                painter = painterResource(id = R.drawable.ic_launcher_art),
+                                contentDescription = "Ikon aplikasi Manasik Haji & Umroh",
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize()
                             )
@@ -377,6 +378,82 @@ fun HomeScreen(
                 }
             }
 
+            // TAMPILAN AWAL: LIST MENU UTAMA (semua bab, termasuk doa pilihan/Khulashoh)
+            val isMainMenu = searchQuery.isBlank() && !showOnlySaved && selectedChapterId == null
+            if (isMainMenu) {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    item {
+                        Text(
+                            text = "Menu Utama",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = Emerald800
+                        )
+                        Text(
+                            text = "Pilih bab untuk membaca tata cara dan doanya. Bab XIII–XIX adalah doa pilihan, termasuk dari Al-Khulashoh.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 2.dp, bottom = 4.dp)
+                        )
+                    }
+                    items(chapters) { chapter ->
+                        Card(
+                            shape = RoundedCornerShape(14.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { onChapterClick(chapter.id) }
+                                .testTag("menu_chapter_${chapter.id}")
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier
+                                        .size(44.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(Emerald100)
+                                ) {
+                                    Text(
+                                        text = chapter.romanNumber.removePrefix("BAB ").trim(),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Emerald800
+                                    )
+                                }
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = chapter.title,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Text(
+                                        text = "${chapter.subtitle} • ${chapter.doaCount} doa",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                                Icon(
+                                    imageVector = Icons.Default.ChevronRight,
+                                    contentDescription = null,
+                                    tint = Emerald800
+                                )
+                            }
+                        }
+                    }
+                }
+            } else {
             // DAFTAR DOA (SCROLLABLE)
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -457,7 +534,8 @@ fun HomeScreen(
                 }
             }
         }
-    }
+            }
+        }
 
     // Daftar Isi Modal Dialog
     if (showDaftarIsiDialog) {

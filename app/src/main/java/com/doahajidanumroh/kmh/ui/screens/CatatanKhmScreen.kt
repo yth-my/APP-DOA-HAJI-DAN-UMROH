@@ -1,6 +1,13 @@
 package com.doahajidanumroh.kmh.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -53,6 +60,8 @@ fun CatatanKhmScreen(
 
     var showEditProfileDialog by remember { mutableStateOf(false) }
     var showAddTitipanDialog by remember { mutableStateOf(false) }
+    var showCekPorsiDialog by remember { mutableStateOf(false) }
+    var nomorPorsi by remember { mutableStateOf("") }
 
     Scaffold(
         topBar = {
@@ -285,6 +294,92 @@ fun CatatanKhmScreen(
                                         Spacer(modifier = Modifier.width(8.dp))
                                         Text("Edit / Lengkapi Catatan Identitas")
                                     }
+                                }
+                            }
+                        }
+
+                        // Cek Nomor Porsi Haji (layanan resmi, perlu internet)
+                        item {
+                            Card(
+                                shape = RoundedCornerShape(16.dp),
+                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(modifier = Modifier.padding(18.dp)) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        Box(
+                                            contentAlignment = Alignment.Center,
+                                            modifier = Modifier
+                                                .size(44.dp)
+                                                .clip(CircleShape)
+                                                .background(Emerald100)
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.Search,
+                                                contentDescription = null,
+                                                tint = Emerald800,
+                                                modifier = Modifier.size(24.dp)
+                                            )
+                                        }
+                                        Column {
+                                            Text(
+                                                text = "Cek Nomor Porsi Haji",
+                                                style = MaterialTheme.typography.titleMedium,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onSurface
+                                            )
+                                            Text(
+                                                text = "Estimasi keberangkatan resmi Kemenhaj • perlu internet",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                    }
+                                    Spacer(modifier = Modifier.height(12.dp))
+                                    OutlinedTextField(
+                                        value = nomorPorsi,
+                                        onValueChange = { input ->
+                                            nomorPorsi = input.filter { it.isDigit() }.take(10)
+                                        },
+                                        label = { Text("Nomor Porsi Haji (10 digit)") },
+                                        placeholder = { Text("Contoh: 1300xxxxxx") },
+                                        singleLine = true,
+                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                        supportingText = {
+                                            Text(
+                                                if (nomorPorsi.isEmpty()) "Tertera di SPPH dan bukti setoran awal BPIH"
+                                                else "${nomorPorsi.length}/10 digit"
+                                            )
+                                        },
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("input_nomor_porsi")
+                                    )
+                                    Spacer(modifier = Modifier.height(10.dp))
+                                    Button(
+                                        onClick = { showCekPorsiDialog = true },
+                                        enabled = nomorPorsi.length == 10,
+                                        shape = RoundedCornerShape(12.dp),
+                                        colors = ButtonDefaults.buttonColors(containerColor = Emerald800),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("btn_cek_porsi")
+                                    ) {
+                                        Icon(Icons.Default.Search, contentDescription = null)
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text("Cek Estimasi Keberangkatan")
+                                    }
+                                    Text(
+                                        text = "Pengecekan dilakukan di situs resmi haji.go.id. Hasilnya menampilkan nama, kabupaten/kota, provinsi, dan perkiraan tahun keberangkatan. Estimasi dapat berubah mengikuti kuota dan regulasi.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        lineHeight = 18.sp,
+                                        modifier = Modifier.padding(top = 10.dp)
+                                    )
                                 }
                             }
                         }
@@ -688,6 +783,64 @@ fun CatatanKhmScreen(
     }
 
     // DIALOG EDIT PROFILE
+    // Dialog Cek Nomor Porsi Haji -> layanan resmi Kemenhaj (perlu internet)
+    if (showCekPorsiDialog) {
+        val context = LocalContext.current
+        val clipboard = LocalClipboardManager.current
+        AlertDialog(
+            onDismissRequest = { showCekPorsiDialog = false },
+            title = { Text("Cek Nomor Porsi Haji") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Nomor porsi Anda: $nomorPorsi",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = Emerald800
+                    )
+                    Text(
+                        text = "Pengecekan dilakukan di situs resmi Kementerian Haji dan Umrah (haji.go.id) dan memerlukan koneksi internet serta verifikasi captcha di situs tersebut.",
+                        style = MaterialTheme.typography.bodySmall,
+                        lineHeight = 18.sp
+                    )
+                    Text(
+                        text = "Langkahnya:\n1. Ketuk \"Salin Nomor & Buka Situs Resmi\".\n2. Di halaman Estimasi Keberangkatan, tempel nomor porsi 10 digit.\n3. Selesaikan captcha, lalu ketuk Cek Estimasi.\n4. Hasil menampilkan nama, kabupaten/kota, provinsi, dan perkiraan tahun keberangkatan.",
+                        style = MaterialTheme.typography.bodySmall,
+                        lineHeight = 18.sp
+                    )
+                    Text(
+                        text = "Catatan: estimasi bukan jadwal final dan dapat berubah mengikuti kuota serta regulasi. Layanan ini gratis; waspadai pihak yang meminta bayaran untuk mempercepat keberangkatan.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 18.sp
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        clipboard.setText(AnnotatedString(nomorPorsi))
+                        val intent = Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse("https://haji.go.id/estimasi-keberangkatan")
+                        )
+                        context.startActivity(intent)
+                        showCekPorsiDialog = false
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = Emerald800),
+                    modifier = Modifier.testTag("btn_buka_situs_porsi")
+                ) {
+                    Text("Salin Nomor & Buka Situs Resmi")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCekPorsiDialog = false }) {
+                    Text("Batal")
+                }
+            }
+        )
+    }
+
     if (showEditProfileDialog) {
         var fullName by remember { mutableStateOf(profile?.fullName ?: "") }
         var phoneIndonesia by remember { mutableStateOf(profile?.phoneIndonesia ?: "") }

@@ -133,10 +133,10 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
             ),
             BottomNavTab(
                 route = "tab_jama",
-                label = "Sholat",
+                label = "Doa Pilihan",
                 selectedIcon = Icons.Filled.Mosque,
                 unselectedIcon = Icons.Outlined.Mosque,
-                contentDescription = "Sholat Jama', Qashar & Tayamum",
+                contentDescription = "Doa Pilihan termasuk Al-Khulashoh",
                 testTag = "nav_tab_jama"
             ),
             BottomNavTab(
@@ -251,11 +251,20 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
                     getAudioDuration = { viewModel.getAudioDuration(it) },
                     onOpenFontSizeDialog = { showFontSizeDialog = true },
                     onToggleDarkMode = { viewModel.toggleDarkMode() },
-                    onOpenInfoDialog = { showInfoDialog = true }
+                    onOpenInfoDialog = { showInfoDialog = true },
+                    onChapterClick = { chapterId -> navController.navigate("chapter/$chapterId") }
                 )
             }
 
             composable("tab_jama") {
+                DoaPilihanScreen(
+                    chapters = chapters,
+                    onChapterClick = { chapterId -> navController.navigate("chapter/$chapterId") },
+                    onJamaQasharClick = { navController.navigate("jama_qashar") }
+                )
+            }
+
+            composable("jama_qashar") {
                 JamaQasharScreen(
                     items = viewModel.jamaQasharList,
                     arabicFontSize = arabicFontSize
