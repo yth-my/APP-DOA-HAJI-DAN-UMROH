@@ -154,7 +154,7 @@ fun DoaPilihanScreen(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Panduan jama', qashar, dan tayamum saat perjalanan",
+                                text = "Panduan jama' dan qashar saat perjalanan",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

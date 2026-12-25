@@ -1,8 +1,7 @@
 package com.doahajidanumroh.kmh.data.repository
 
 enum class PanduanSafarSection {
-    JAMA_QASHAR,
-    TAYAMUM
+    JAMA_QASHAR
 }
 
 data class JamaQasharItem(
@@ -117,111 +116,6 @@ object SholatJamaQasharData {
             )
         ),
 
-        // ==================== BAGIAN 2: TATA CARA TAYAMUM LENGKAP ====================
-        JamaQasharItem(
-            id = "tayamum_syarat",
-            title = "Ketentuan, Dalil & Syarat Sah Tayamum",
-            category = "Ketentuan Tayamum",
-            description = "Keringanan bersuci pengganti wudhu atau mandi wajib menggunakan debu yang suci.",
-            arabic = "فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا صَعِيدًا طَيِّبًا فَامْسَحُوا بِوُجُوهِكُمْ وَأَيْدِيكُمْ مِنْهُ",
-            latin = "Falam tajidū mā'an fatayammamū sha'īdan thayyiban famsahū biwujūhikum wa aidīkum minh.",
-            translation = "Lalu kamu tidak memperoleh air, maka bertayamumlah dengan tanah yang baik (suci); sapulah mukamu dan tanganmu dengan tanah itu. (QS. Al-Ma'idah: 6)",
-            petunjuk = "Satu kali tayamum hanya sah digunakan untuk satu kali salat fardhu dan boleh dipakai untuk beberapa kali salat sunnah (menurut Mazhab Syafi'i).",
-            section = PanduanSafarSection.TAYAMUM,
-            steps = listOf(
-                "Sebab diperbolehkan: tidak ada air setelah berusaha mencari, sakit yang dikhawatirkan memburuk jika terkena air, atau kondisi safar seperti di kabin pesawat/kereta ketika air tidak tersedia.",
-                "Waktu masuk: tayamum baru sah dilakukan setelah masuk waktu salat fardhu yang hendak dikerjakan.",
-                "Debu suci (sha'id thayyib): menggunakan debu/tanah suci yang kering, tidak bercampur najis/tepung/kapur, dan belum pernah dipakai tayamum sebelumnya (bukan musta'mal).",
-                "Menghilangkan najis: badan, pakaian, dan tempat salat harus sudah bersih dari najis sebelum bertayamum."
-            )
-        ),
-        JamaQasharItem(
-            id = "tayamum_niat",
-            title = "Langkah 1: Persiapan, Niat & Tepukan Pertama",
-            category = "Langkah 1 • Niat",
-            description = "Membaca basmalah, menepuk debu suci pertama kali, dan berniat di dalam hati saat mengusap wajah.",
-            arabic = "نَوَيْتُ التَّيَمُّمَ لِاسْتِبَاحَةِ الصَّلَاةِ فَرْضًا لِلَّهِ تَعَالَى",
-            latin = "Nawaitut-tayammuma listibāhatish-shalāti fardhan lillāhi ta'ālā.",
-            translation = "Aku berniat tayamum agar diperbolehkan mengerjakan salat fardhu karena Allah Ta'ala.",
-            petunjuk = "Niat tayamum wajib dihadirkan di dalam hati bersamaan sejak menepuk dan memindahkan debu hingga awal mengusap wajah. Jika bertayamum untuk salat sunnah saja, lafal 'fardhan' tidak perlu dibaca.",
-            section = PanduanSafarSection.TAYAMUM,
-            steps = listOf(
-                "Menghadap kiblat (bila memungkinkan) dan membaca Basmalah: 'Bismillāhir-rahmānir-rahīm'.",
-                "Melepas cincin, jam tangan, gelang, atau penghalang di tangan dan wajah sebelum mulai.",
-                "Letakkan dan tepukkan kedua telapak tangan secara lembut ke permukaan berdebu suci dengan jari-jari sedikit direnggangkan (tepukan pertama).",
-                "Angkat kedua telapak tangan, lalu tiup perlahan atau ketukkan ringan sisi telapak tangan agar debu tidak terlalu tebal menempel di wajah."
-            )
-        ),
-        JamaQasharItem(
-            id = "tayamum_wajah",
-            title = "Langkah 2: Mengusap Seluruh Wajah",
-            category = "Langkah 2 • Usap Wajah",
-            description = "Meratakan debu dari tepukan pertama ke seluruh permukaan wajah dalam satu kali usapan.",
-            arabic = "فَامْسَحُوا بِوُجُوهِكُمْ",
-            latin = "Famsahū biwujūhikum.",
-            translation = "Maka usaplah wajahmu (dengan debu suci). (QS. Al-Ma'idah: 6)",
-            petunjuk = "Tidak perlu mengulang-ulang bagian wajah yang sudah terlewat usapan. Bagi jamaah pria yang berjenggot tebal, cukup mengusap bagian luar yang tampak tanpa menyela-nyela hingga ke kulit.",
-            section = PanduanSafarSection.TAYAMUM,
-            steps = listOf(
-                "Tempelkan kedua telapak tangan yang telah berdebu ke bagian atas dahi (batas tumbuhnya rambut kepala) sambil menghadirkan niat tayamum di dalam hati.",
-                "Usapkan kedua telapak tangan ke bawah secara merata hingga dagu dan rahang bawah.",
-                "Ratakan pula ke sisi kanan dan kiri wajah hingga batas pangkal telinga kanan dan kiri.",
-                "Pastikan bagian pangkal hidung, sekitar mata, dan sudut bibir turut tersapu debu secara merata."
-            )
-        ),
-        JamaQasharItem(
-            id = "tayamum_tangan",
-            title = "Langkah 3: Tepukan Kedua & Mengusap Tangan Hingga Siku",
-            category = "Langkah 3 • Usap Tangan",
-            description = "Menepuk debu suci di titik yang baru, lalu mengusap tangan kanan dan tangan kiri sampai siku.",
-            arabic = "وَأَيْدِيكُمْ إِلَى الْمَرَافِقِ",
-            latin = "Wa aidīkum ilal-marāfiq.",
-            translation = "Dan usaplah kedua tanganmu sampai ke siku. (QS. Al-Ma'idah: 6)",
-            petunjuk = "Pastikan memakai titik permukaan berdebu yang berbeda dari tepukan pertama agar debu tetap suci menyucikan (bukan debu bekas/musta'mal).",
-            section = PanduanSafarSection.TAYAMUM,
-            steps = listOf(
-                "Tepukkan kembali kedua telapak tangan ke tempat berdebu suci yang belum tersentuh pada tepukan pertama, lalu tiup ringan debu yang berlebih.",
-                "Tempelkan ujung jari-jari tangan kiri (kecuali ibu jari) di bawah ujung punggung jari-jari tangan kanan, lalu tarik mengusap punggung tangan kanan sampai ke siku.",
-                "Putar telapak tangan kiri ke bagian dalam (lengan bawah bagian dalam) tangan kanan, lalu tarik mengusap dari siku kembali hingga pergelangan tangan kanan.",
-                "Usapkan bagian dalam ibu jari kiri ke punggung ibu jari kanan hingga rata.",
-                "Ulangi cara yang sama menggunakan telapak tangan kanan untuk mengusap tangan kiri hingga siku.",
-                "Akhiri dengan mengusap dan meratakan sela-sela jari kedua tangan (tasybik) agar tidak ada bagian tangan yang terlewat."
-            )
-        ),
-        JamaQasharItem(
-            id = "tayamum_doa_batal",
-            title = "Doa Setelah Tayamum & Hal yang Membatalkan",
-            category = "Penutup & Pembatal",
-            description = "Doa sunnah sesudah tayamum serta hal-hal yang membatalkan keabsahan tayamum.",
-            arabic = "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
-            latin = "Asyhadu allā ilāha illallāhu wahdahū lā syarīka lahū wa asyhadu anna Muhammadan 'abduhū wa rasūluh. Allāhummaj'alnī minat-tawwābīna waj'alnī minal-mutathahhirīn.",
-            translation = "Aku bersaksi tiada Tuhan selain Allah Yang Maha Esa tiada sekutu bagi-Nya, dan aku bersaksi bahwa Nabi Muhammad adalah hamba dan utusan-Nya. Ya Allah, jadikanlah aku termasuk golongan orang-orang yang bertaubat dan bersuci.",
-            petunjuk = "Semua rukun tayamum (niat, mengusap wajah, mengusap kedua tangan hingga siku) wajib dilakukan secara TERTIB dan berurutan.",
-            section = PanduanSafarSection.TAYAMUM,
-            steps = listOf(
-                "Pembatal 1: Semua hal yang membatalkan wudhu (keluar sesuatu dari qubul/dubur seperti buang angin, tidur nyenyak, hilang akal, menyentuh kemaluan dengan telapak tangan, atau bersentuhan kulit lawan jenis non-mahram tanpa penghalang).",
-                "Pembatal 2: Melihat atau menemukan air yang cukup untuk berwudhu sebelum salat dimulai (jika air ditemukan di tengah salat, boleh melanjutkan atau membatalkan lalu berwudhu sesuai kondisi).",
-                "Pembatal 3: Hilangnya uzur yang membolehkan tayamum (misal sembuh dari luka/sakit atau tiba di tempat yang tersedia air sebelum takbiratul ihram).",
-                "Pembatal 4: Keluar dari agama Islam (murtad)."
-            )
-        ),
-        JamaQasharItem(
-            id = "tayamum_pesawat",
-            title = "Ringkasan Praktik Tayamum di Kabin Pesawat",
-            category = "Praktik Safar",
-            description = "Urutan cepat bersuci tayamum dan langsung salat Jama' & Qashar selama di pesawat terbang.",
-            arabic = "يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ",
-            latin = "Yurīdullāhu bikumul-yusra wa lā yurīdu bikumul-'usr.",
-            translation = "Allah menghendaki kemudahan bagimu, dan tidak menghendaki kesukaran bagimu. (QS. Al-Baqarah: 185)",
-            petunjuk = "Jangan gunakan tisu basah atau benda yang tidak mengandung debu kering untuk tayamum. Carilah permukaan kering yang bersih dan mengandung debu halus.",
-            section = PanduanSafarSection.TAYAMUM,
-            steps = listOf(
-                "Pastikan waktu salat sudah masuk (dapat melihat jadwal/peta penerbangan pada layar monitor kabin pesawat).",
-                "Tepukkan kedua telapak tangan ke sandaran kursi depan atau dinding jendela kabin yang kering dan bersih, lalu tiup ringan.",
-                "Niat tayamum di dalam hati dan usapkan debu ke seluruh wajah satu kali.",
-                "Tepukkan kedua tangan pada titik lain di kursi/dinding kabin yang belum disentuh, lalu usap tangan kanan dan kiri hingga siku.",
-                "Langsung tunaikan salat Jama' & Qashar dalam posisi duduk menghadap arah kiblat sesuai kemampuan."
-            )
-        )
+
     )
 }

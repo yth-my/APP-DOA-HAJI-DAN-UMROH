@@ -2,6 +2,7 @@ package com.doahajidanumroh.kmh.ui.screens
 
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -374,7 +375,7 @@ fun CatatanKhmScreen(
                                         Text("Cek Estimasi Keberangkatan")
                                     }
                                     Text(
-                                        text = "Pengecekan dilakukan di situs resmi haji.go.id. Hasilnya menampilkan nama, kabupaten/kota, provinsi, dan perkiraan tahun keberangkatan. Estimasi dapat berubah mengikuti kuota dan regulasi.",
+                                        text = "Halaman resmi haji.go.id ditampilkan di dalam aplikasi. Hasilnya menampilkan nama, kabupaten/kota, provinsi, dan perkiraan tahun keberangkatan. Estimasi dapat berubah mengikuti kuota dan regulasi.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         lineHeight = 18.sp,
@@ -783,62 +784,210 @@ fun CatatanKhmScreen(
     }
 
     // DIALOG EDIT PROFILE
-    // Dialog Cek Nomor Porsi Haji -> layanan resmi Kemenhaj (perlu internet)
+    // Cek Nomor Porsi Haji: halaman resmi Kemenhaj ditampilkan DI DALAM aplikasi (WebView).
+    // Perlu internet; captcha tetap diselesaikan pengguna di halaman resmi itu.
     if (showCekPorsiDialog) {
         val context = LocalContext.current
         val clipboard = LocalClipboardManager.current
-        AlertDialog(
+        var isLoading by remember { mutableStateOf(true) }
+        var loadError by remember { mutableStateOf<String?>(null) }
+        var webViewRef by remember { mutableStateOf<android.webkit.WebView?>(null) }
+        val urlPorsi = "https://haji.go.id/estimasi-keberangkatan"
+
+        // Nomor porsi disalin otomatis, tinggal tempel di halaman resmi
+        LaunchedEffect(nomorPorsi) {
+            clipboard.setText(AnnotatedString(nomorPorsi))
+        }
+
+        BackHandler {
+            val wv = webViewRef
+            if (wv != null && wv.canGoBack()) wv.goBack()
+            else showCekPorsiDialog = false
+        }
+
+        Dialog(
             onDismissRequest = { showCekPorsiDialog = false },
-            title = { Text("Cek Nomor Porsi Haji") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
+            ) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    // Header: tombol kembali/tutup yang jelas + cadangan buka di browser
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(Emerald900)
+                            .padding(horizontal = 4.dp, vertical = 6.dp)
+                    ) {
+                        IconButton(
+                            onClick = { showCekPorsiDialog = false },
+                            modifier = Modifier.testTag("btn_tutup_cek_porsi")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.ArrowBack,
+                                contentDescription = "Kembali",
+                                tint = Color.White
+                            )
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Cek Nomor Porsi Haji",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                                maxLines = 1
+                            )
+                            Text(
+                                text = "Halaman resmi Kemenhaj • haji.go.id",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = GoldLight,
+                                maxLines = 1
+                            )
+                        }
+                        IconButton(
+                            onClick = {
+                                clipboard.setText(AnnotatedString(nomorPorsi))
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse(urlPorsi))
+                                )
+                            },
+                            modifier = Modifier.testTag("btn_buka_browser_porsi")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.OpenInBrowser,
+                                contentDescription = "Buka di Browser",
+                                tint = Color.White
+                            )
+                        }
+                    }
+
+                    // Info jujur + langkah singkat
                     Text(
-                        text = "Nomor porsi Anda: $nomorPorsi",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = Emerald800
-                    )
-                    Text(
-                        text = "Pengecekan dilakukan di situs resmi Kementerian Haji dan Umrah (haji.go.id) dan memerlukan koneksi internet serta verifikasi captcha di situs tersebut.",
-                        style = MaterialTheme.typography.bodySmall,
-                        lineHeight = 18.sp
-                    )
-                    Text(
-                        text = "Langkahnya:\n1. Ketuk \"Salin Nomor & Buka Situs Resmi\".\n2. Di halaman Estimasi Keberangkatan, tempel nomor porsi 10 digit.\n3. Selesaikan captcha, lalu ketuk Cek Estimasi.\n4. Hasil menampilkan nama, kabupaten/kota, provinsi, dan perkiraan tahun keberangkatan.",
-                        style = MaterialTheme.typography.bodySmall,
-                        lineHeight = 18.sp
-                    )
-                    Text(
-                        text = "Catatan: estimasi bukan jadwal final dan dapat berubah mengikuti kuota serta regulasi. Layanan ini gratis; waspadai pihak yang meminta bayaran untuk mempercepat keberangkatan.",
+                        text = "Ini halaman resmi Kementerian Haji dan Umrah yang ditampilkan di dalam aplikasi (perlu internet). Nomor porsi $nomorPorsi sudah disalin — tempel di kolom nomor porsi, selesaikan captcha, lalu ketuk Cek Estimasi. Hasil menampilkan nama, kabupaten/kota, provinsi, dan perkiraan tahun keberangkatan; estimasi dapat berubah mengikuti kuota dan regulasi.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        lineHeight = 18.sp
+                        lineHeight = 18.sp,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                    )
+
+                    if (isLoading) {
+                        LinearProgressIndicator(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("loading_cek_porsi"),
+                            color = Emerald800
+                        )
+                    }
+
+                    if (loadError != null) {
+                        Card(
+                            shape = RoundedCornerShape(14.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(14.dp)) {
+                                Text(
+                                    text = "Halaman resmi gagal dimuat di dalam aplikasi. Periksa koneksi internet Anda, lalu coba lagi — atau buka lewat browser.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onErrorContainer,
+                                    lineHeight = 18.sp
+                                )
+                                Spacer(modifier = Modifier.height(10.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Button(
+                                        onClick = {
+                                            loadError = null
+                                            isLoading = true
+                                            webViewRef?.loadUrl(urlPorsi)
+                                        },
+                                        colors = ButtonDefaults.buttonColors(containerColor = Emerald800),
+                                        modifier = Modifier.testTag("btn_coba_lagi_porsi")
+                                    ) { Text("Coba Lagi") }
+                                    OutlinedButton(
+                                        onClick = {
+                                            clipboard.setText(AnnotatedString(nomorPorsi))
+                                            context.startActivity(
+                                                Intent(Intent.ACTION_VIEW, Uri.parse(urlPorsi))
+                                            )
+                                        },
+                                        modifier = Modifier.testTag("btn_cadangan_browser_porsi")
+                                    ) { Text("Buka di Browser") }
+                                }
+                            }
+                        }
+                    }
+
+                    androidx.compose.ui.viewinterop.AndroidView(
+                        factory = { ctx ->
+                            android.webkit.WebView(ctx).apply {
+                                webViewRef = this
+                                settings.javaScriptEnabled = true
+                                settings.domStorageEnabled = true
+                                settings.loadWithOverviewMode = true
+                                settings.useWideViewPort = true
+                                webViewClient = object : android.webkit.WebViewClient() {
+                                    override fun onPageStarted(
+                                        view: android.webkit.WebView?,
+                                        url: String?,
+                                        favicon: android.graphics.Bitmap?
+                                    ) {
+                                        isLoading = true
+                                    }
+
+                                    override fun onPageFinished(
+                                        view: android.webkit.WebView?,
+                                        url: String?
+                                    ) {
+                                        isLoading = false
+                                    }
+
+                                    override fun onReceivedError(
+                                        view: android.webkit.WebView?,
+                                        request: android.webkit.WebResourceRequest?,
+                                        error: android.webkit.WebResourceError?
+                                    ) {
+                                        if (request?.isForMainFrame == true) {
+                                            isLoading = false
+                                            loadError = error?.description?.toString() ?: "Gagal memuat"
+                                        }
+                                    }
+
+                                    override fun shouldOverrideUrlLoading(
+                                        view: android.webkit.WebView?,
+                                        request: android.webkit.WebResourceRequest?
+                                    ): Boolean {
+                                        val target = request?.url ?: return false
+                                        val host = target.host ?: ""
+                                        // Tetap di dalam aplikasi untuk situs resmi haji.go.id
+                                        return if (host == "haji.go.id" || host.endsWith(".haji.go.id")) {
+                                            false
+                                        } else {
+                                            try {
+                                                ctx.startActivity(
+                                                    Intent(Intent.ACTION_VIEW, target)
+                                                )
+                                            } catch (_: Exception) {
+                                            }
+                                            true
+                                        }
+                                    }
+                                }
+                                loadUrl(urlPorsi)
+                            }
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .testTag("webview_cek_porsi")
                     )
                 }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        clipboard.setText(AnnotatedString(nomorPorsi))
-                        val intent = Intent(
-                            Intent.ACTION_VIEW,
-                            Uri.parse("https://haji.go.id/estimasi-keberangkatan")
-                        )
-                        context.startActivity(intent)
-                        showCekPorsiDialog = false
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = Emerald800),
-                    modifier = Modifier.testTag("btn_buka_situs_porsi")
-                ) {
-                    Text("Salin Nomor & Buka Situs Resmi")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showCekPorsiDialog = false }) {
-                    Text("Batal")
-                }
             }
-        )
+        }
     }
 
     if (showEditProfileDialog) {

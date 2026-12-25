@@ -204,7 +204,9 @@ object DoaDataSource {
                 "Langkah 4: Tepukkan lagi kedua telapak tangan ke debu untuk usapan tangan (menurut mazhab Syafi'i dua kali tepukan: sekali untuk wajah, sekali untuk kedua tangan).",
                 "Langkah 5: Usapkan telapak tangan kiri ke punggung tangan kanan sampai siku, lalu telapak tangan kanan ke punggung tangan kiri sampai siku. Ratakan sela-sela jari dan lepaskan cincin agar debu sampai ke kulit di bawahnya.",
                 "Langkah 6: Tertib (wajah dahulu, baru kedua tangan), lalu baca doa sesudah tayamum seperti doa sesudah wudhu dan segera kerjakan salat.",
-                "Yang membatalkan tayamum: semua yang membatalkan wudhu, menemukan air sebelum salat dimulai, dan hilangnya uzur (misalnya sembuh dari sakit yang menghalangi air). Jika air ditemukan di tengah salat, salat diteruskan menurut pendapat yang kuat; bila ditemukan sebelum salat, wajib berwudhu."
+                "Yang membatalkan tayamum: semua yang membatalkan wudhu, menemukan air sebelum salat dimulai, dan hilangnya uzur (misalnya sembuh dari sakit yang menghalangi air). Jika air ditemukan di tengah salat, salat diteruskan menurut pendapat yang kuat; bila ditemukan sebelum salat, wajib berwudhu.",
+                "Debu yang dipakai harus suci dan belum pernah dipakai tayamum (bukan musta'mal): tepukan kedua memakai titik permukaan berdebu yang berbeda dari tepukan pertama. Badan, pakaian, dan tempat salat harus bersih dari najis sebelum bertayamum.",
+                "Praktik di kabin pesawat: pastikan waktu salat sudah masuk (lihat jadwal/peta penerbangan di layar kabin), tepukkan kedua telapak tangan ke sandaran kursi depan atau dinding jendela kabin yang kering dan bersih lalu tiup ringan, niat dan usap wajah satu kali, tepukkan lagi di titik lain lalu usap kedua tangan sampai siku, kemudian langsung salat jama' & qashar sambil duduk menghadap kiblat sesuai kemampuan. Jangan memakai tisu basah atau benda tanpa debu kering."
             )
         ),
         Chapter(

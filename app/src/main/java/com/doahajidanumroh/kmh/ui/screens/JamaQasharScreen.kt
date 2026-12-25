@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CleanHands
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Schedule
@@ -37,8 +36,7 @@ import com.doahajidanumroh.kmh.ui.theme.*
 
 private enum class PanduanFilter(val label: String, val tag: String) {
     ALL("Semua", "filter_all"),
-    JAMA_QASHAR("Jama' & Qashar", "filter_jama"),
-    TAYAMUM("Tata Cara Tayamum", "filter_tayamum")
+    JAMA_QASHAR("Jama' & Qashar", "filter_jama")
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -54,9 +52,6 @@ fun JamaQasharScreen(
     val jamaItems = remember(items) {
         items.filter { it.section == PanduanSafarSection.JAMA_QASHAR }
     }
-    val tayamumItems = remember(items) {
-        items.filter { it.section == PanduanSafarSection.TAYAMUM }
-    }
 
     Scaffold(
         topBar = {
@@ -64,7 +59,7 @@ fun JamaQasharScreen(
                 title = {
                     Column {
                         Text(
-                            text = "Jama', Qashar & Tayamum",
+                            text = "Sholat Jama' & Qashar",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = Color.White,
@@ -72,7 +67,7 @@ fun JamaQasharScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "Panduan Salat Musafir & Bersuci Tayamum",
+                            text = "Panduan Salat Musafir",
                             style = MaterialTheme.typography.bodySmall,
                             color = GoldLight,
                             maxLines = 1,
@@ -129,7 +124,7 @@ fun JamaQasharScreen(
                             }
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "Syariat Islam memberikan kemudahan bagi musafir untuk bersuci dengan tayamum saat ketiadaan air serta menjamak dan meng-qashar salat selama perjalanan udara, asrama, dan hotel transit.",
+                                text = "Syariat Islam memberikan kemudahan bagi musafir untuk menjamak dan meng-qashar salat selama perjalanan udara, asrama, dan hotel transit. Tata cara tayamum ada di bab Tata Cara Tayamum Lengkap pada tab Doa Pilihan.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Color.White.copy(alpha = 0.92f),
                                 lineHeight = 18.sp
@@ -222,34 +217,6 @@ fun JamaQasharScreen(
                 }
             }
 
-            // Section 2: Tata Cara Tayamum Lengkap
-            if (selectedFilter == PanduanFilter.ALL || selectedFilter == PanduanFilter.TAYAMUM) {
-                item {
-                    SectionHeaderBanner(
-                        title = "Tata Cara Tayamum Lengkap",
-                        subtitle = "Syarat, niat, urutan usapan, doa, dan pembatal",
-                        icon = Icons.Default.CleanHands
-                    )
-                }
-
-                items(tayamumItems, key = { it.id }) { item ->
-                    PanduanSafarCard(
-                        item = item,
-                        arabicFontSize = arabicFontSize,
-                        onCopy = {
-                            val stepsText = if (item.steps.isNotEmpty()) {
-                                "\n\nTata Cara:\n" + item.steps.mapIndexed { idx, s -> "${idx + 1}. $s" }.joinToString("\n")
-                            } else {
-                                ""
-                            }
-                            clipboardManager.setText(
-                                AnnotatedString("${item.title}\n\n${item.arabic}\n\n${item.latin}\n\nArtinya:\n${item.translation}$stepsText")
-                            )
-                            Toast.makeText(context, "Teks disalin ke clipboard", Toast.LENGTH_SHORT).show()
-                        }
-                    )
-                }
-            }
         }
     }
 }

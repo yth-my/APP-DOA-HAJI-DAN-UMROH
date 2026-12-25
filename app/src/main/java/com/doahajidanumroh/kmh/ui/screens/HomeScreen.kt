@@ -69,16 +69,28 @@ fun HomeScreen(
 ) {
     var showDaftarIsiDialog by remember { mutableStateOf(false) }
 
-    val selectedChapter = remember(chapters, selectedChapterId) {
-        chapters.find { it.id == selectedChapterId }
+    // Menu Manasik khusus bab manasik haji-umroh (BAB I-XII).
+    // Bab XIII-XIX (doa pilihan/Khulashoh) hanya tampil di tab Doa Pilihan.
+    val manasikRoman = setOf(
+        "BAB I", "BAB II", "BAB III", "BAB IV", "BAB V", "BAB VI",
+        "BAB VII", "BAB VIII", "BAB IX", "BAB X", "BAB XI", "BAB XII"
+    )
+    val manasikChapters = remember(chapters) {
+        chapters.filter { it.romanNumber.trim() in manasikRoman }
+            .ifEmpty { chapters.take(12) }
+    }
+    val manasikChapterIds = remember(manasikChapters) { manasikChapters.map { it.id }.toSet() }
+
+    val selectedChapter = remember(manasikChapters, selectedChapterId) {
+        manasikChapters.find { it.id == selectedChapterId }
     }
 
-    // Filter displayed doas
+    // Filter displayed doas (selalu hanya bab manasik I-XII di menu ini)
     val displayedDoas = when {
-        searchQuery.isNotBlank() -> searchResults
-        showOnlySaved -> allDoas.filter { bookmarkIds.contains(it.id) }
-        selectedChapterId != null -> allDoas.filter { it.chapterId == selectedChapterId }
-        else -> allDoas
+        searchQuery.isNotBlank() -> searchResults.filter { it.chapterId in manasikChapterIds }
+        showOnlySaved -> allDoas.filter { bookmarkIds.contains(it.id) && it.chapterId in manasikChapterIds }
+        selectedChapterId != null -> allDoas.filter { it.chapterId == selectedChapterId && it.chapterId in manasikChapterIds }
+        else -> allDoas.filter { it.chapterId in manasikChapterIds }
     }
 
     Scaffold(
@@ -257,7 +269,7 @@ fun HomeScreen(
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Text(
-                                        text = "Tersimpan (${bookmarkIds.size})",
+                                        text = "Tersimpan (${allDoas.count { bookmarkIds.contains(it.id) && it.chapterId in manasikChapterIds }})",
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         color = if (showOnlySaved) Color.White else MaterialTheme.colorScheme.onSurface
@@ -294,7 +306,7 @@ fun HomeScreen(
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Text(
-                                        text = "Daftar Isi (${chapters.size} Bab)",
+                                        text = "Daftar Isi (${manasikChapters.size} Bab)",
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         color = if (selectedChapterId == null && !showOnlySaved && searchQuery.isBlank()) Color.White else MaterialTheme.colorScheme.onSurface
@@ -304,7 +316,7 @@ fun HomeScreen(
                         }
 
                         // Chapter Chips: [BAB I. ...], [BAB VIII. Tata Cara & Doa Tahallul], etc.
-                        items(chapters) { chapter ->
+                        items(manasikChapters) { chapter ->
                             val isSelected = selectedChapterId == chapter.id
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
@@ -378,7 +390,7 @@ fun HomeScreen(
                 }
             }
 
-            // TAMPILAN AWAL: LIST MENU UTAMA (semua bab, termasuk doa pilihan/Khulashoh)
+            // TAMPILAN AWAL: LIST MENU UTAMA MANASIK (khusus BAB I-XII)
             val isMainMenu = searchQuery.isBlank() && !showOnlySaved && selectedChapterId == null
             if (isMainMenu) {
                 LazyColumn(
@@ -394,13 +406,13 @@ fun HomeScreen(
                             color = Emerald800
                         )
                         Text(
-                            text = "Pilih bab untuk membaca tata cara dan doanya. Bab XIII–XIX adalah doa pilihan, termasuk dari Al-Khulashoh.",
+                            text = "Pilih bab manasik haji dan umroh untuk membaca tata cara dan doanya. Doa pilihan ada di tab Doa Pilihan.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 2.dp, bottom = 4.dp)
                         )
                     }
-                    items(chapters) { chapter ->
+                    items(manasikChapters) { chapter ->
                         Card(
                             shape = RoundedCornerShape(14.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -581,7 +593,7 @@ fun HomeScreen(
                             .padding(bottom = 8.dp)
                     ) {
                         Text(
-                            text = "• Tampilkan Seluruh Bab Doa",
+                            text = "• Tampilkan Seluruh Bab Manasik",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = if (selectedChapterId == null && !showOnlySaved) Color.White else MaterialTheme.colorScheme.onSurface,
@@ -593,7 +605,7 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                         modifier = Modifier.weight(1f)
                     ) {
-                        items(chapters) { chapter ->
+                        items(manasikChapters) { chapter ->
                             val isSelected = selectedChapterId == chapter.id
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
