@@ -6,11 +6,9 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.height
@@ -135,8 +133,8 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
     val personalProfile by viewModel.personalProfile.collectAsStateWithLifecycle()
     val titipanDoaList by viewModel.titipanDoaList.collectAsStateWithLifecycle()
 
-    // Urutan menu bawah: Manasik, Thawaf, Cek Porsi (tengah, tombol
-    // melingkar mengambang), Doa Pilihan, Catatan.
+    // Urutan menu bawah: Manasik, Thawaf, Cek Porsi (tengah, sejajar
+    // menu lain), Doa Pilihan, Catatan.
     val bottomTabs = remember {
         listOf(
             BottomNavTab(
@@ -194,51 +192,11 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
         }
     }
 
-    val mainBottomTabs = remember { bottomTabs.map { it.route }.toSet() }
-    val showBottomBar = currentRoute in mainBottomTabs
+    // Tombol menu bawah tetap terlihat di semua tempat, termasuk
+    // halaman bab/detail doa.
+    val showBottomBar = true
 
     Scaffold(
-        floatingActionButtonPosition = FabPosition.Center,
-        floatingActionButton = {
-            if (showBottomBar) {
-                val cekPorsiSelected = currentRoute == "tab_cek_porsi"
-                // Tombol tengah melingkar agak besar, mengambang menonjol
-                // ke atas dari bottom bar; labelnya di bawah lingkaran.
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.offset(y = 34.dp)
-                ) {
-                    Surface(
-                        onClick = { navigateToTab("tab_cek_porsi") },
-                        shape = CircleShape,
-                        color = if (cekPorsiSelected) GoldPrimary else Emerald800,
-                        contentColor = Color.White,
-                        shadowElevation = 8.dp,
-                        border = BorderStroke(4.dp, MaterialTheme.colorScheme.surface),
-                        modifier = Modifier
-                            .size(60.dp)
-                            .testTag("nav_tab_cek_porsi")
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Filled.Search,
-                                contentDescription = "Cek Nomor Porsi Haji",
-                                modifier = Modifier.size(28.dp)
-                            )
-                        }
-                    }
-                    Text(
-                        text = "Cek Porsi",
-                        fontSize = 10.sp,
-                        fontWeight = if (cekPorsiSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (cekPorsiSelected) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        softWrap = false
-                    )
-                }
-            }
-        },
         bottomBar = {
             if (showBottomBar) {
                 // Tinggi 66.dp hanya untuk isi menu; inset navigation bar sistem
@@ -254,23 +212,46 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
                     bottomTabs.forEach { tab ->
                         val isSelected = currentRoute == tab.route
                         if (tab.route == "tab_cek_porsi") {
-                            // Ruang kosong di tengah untuk tombol melingkar
-                            // mengambang (labelnya digambar tombol itu sendiri).
+                            // Tombol tengah sejajar menu lain: lingkaran
+                            // agak besar, tidak menonjol ke atas.
                             NavigationBarItem(
-                                selected = false,
+                                selected = isSelected,
                                 onClick = { navigateToTab(tab.route) },
-                                icon = { Box(modifier = Modifier.size(21.dp)) },
+                                icon = {
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = if (isSelected) GoldPrimary else Emerald800,
+                                        contentColor = Color.White,
+                                        shadowElevation = 3.dp,
+                                        modifier = Modifier.size(34.dp)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Icon(
+                                                imageVector = Icons.Filled.Search,
+                                                contentDescription = tab.contentDescription,
+                                                modifier = Modifier.size(19.dp)
+                                            )
+                                        }
+                                    }
+                                },
                                 label = {
                                     Text(
-                                        text = "",
+                                        text = tab.label,
                                         fontSize = 10.sp,
-                                        maxLines = 1
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        overflow = TextOverflow.Ellipsis,
+                                        textAlign = TextAlign.Center
                                     )
                                 },
                                 alwaysShowLabel = true,
                                 colors = NavigationBarItemDefaults.colors(
-                                    indicatorColor = Color.Transparent
-                                )
+                                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                                    indicatorColor = Color.Transparent,
+                                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                ),
+                                modifier = Modifier.testTag(tab.testTag)
                             )
                             return@forEach
                         }
