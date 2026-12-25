@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -166,7 +167,8 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
             if (showBottomBar) {
                 NavigationBar(
                     containerColor = MaterialTheme.colorScheme.surface,
-                    tonalElevation = 8.dp
+                    tonalElevation = 3.dp,
+                    modifier = Modifier.height(66.dp)
                 ) {
                     bottomTabs.forEach { tab ->
                         val isSelected = currentRoute == tab.route
@@ -187,13 +189,13 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
                                 Icon(
                                     imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
                                     contentDescription = tab.contentDescription,
-                                    modifier = Modifier.size(24.dp)
+                                    modifier = Modifier.size(21.dp)
                                 )
                             },
                             label = {
                                 Text(
                                     text = tab.label,
-                                    fontSize = 11.sp,
+                                    fontSize = 10.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                     maxLines = 1,
                                     softWrap = false,

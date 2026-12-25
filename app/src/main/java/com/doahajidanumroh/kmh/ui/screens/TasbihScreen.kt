@@ -67,6 +67,7 @@ fun TasbihScreen(
     var showSpecialDuaLatinTranslation by remember { mutableStateOf(false) }
 
     Scaffold(
+        contentWindowInsets = WindowInsets(0.dp),
         topBar = {
             TopAppBar(
                 title = {

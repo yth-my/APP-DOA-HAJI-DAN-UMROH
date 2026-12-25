@@ -94,6 +94,7 @@ fun HomeScreen(
     }
 
     Scaffold(
+        contentWindowInsets = WindowInsets(0.dp),
         topBar = {
             TopAppBar(
                 title = {
@@ -316,7 +317,7 @@ fun HomeScreen(
                         }
 
                         // Chapter Chips: [BAB I. ...], [BAB VIII. Tata Cara & Doa Tahallul], etc.
-                        items(manasikChapters) { chapter ->
+                        items(manasikChapters, key = { it.id }) { chapter ->
                             val isSelected = selectedChapterId == chapter.id
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
@@ -412,7 +413,7 @@ fun HomeScreen(
                             modifier = Modifier.padding(top = 2.dp, bottom = 4.dp)
                         )
                     }
-                    items(manasikChapters) { chapter ->
+                    items(manasikChapters, key = { it.id }) { chapter ->
                         Card(
                             shape = RoundedCornerShape(14.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -522,7 +523,7 @@ fun HomeScreen(
                 }
             } else {
                 // List of Doa Cards (as in the screenshot!)
-                items(displayedDoas) { doa ->
+                items(displayedDoas, key = { it.id }) { doa ->
                     DoaCard(
                         doa = doa,
                         isBookmarked = bookmarkIds.contains(doa.id),
@@ -605,7 +606,7 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                         modifier = Modifier.weight(1f)
                     ) {
-                        items(manasikChapters) { chapter ->
+                        items(manasikChapters, key = { it.id }) { chapter ->
                             val isSelected = selectedChapterId == chapter.id
                             Surface(
                                 shape = RoundedCornerShape(12.dp),

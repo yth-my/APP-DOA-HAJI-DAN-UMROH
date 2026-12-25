@@ -65,6 +65,7 @@ fun CatatanKhmScreen(
     var nomorPorsi by remember { mutableStateOf("") }
 
     Scaffold(
+        contentWindowInsets = WindowInsets(0.dp),
         topBar = {
             TopAppBar(
                 title = {

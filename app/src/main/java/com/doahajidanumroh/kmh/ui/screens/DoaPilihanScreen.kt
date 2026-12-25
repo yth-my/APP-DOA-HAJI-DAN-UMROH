@@ -37,6 +37,7 @@ fun DoaPilihanScreen(
         .ifEmpty { chapters.takeLast(7) }
 
     Scaffold(
+        contentWindowInsets = WindowInsets(0.dp),
         topBar = {
             TopAppBar(
                 title = {
@@ -74,7 +75,7 @@ fun DoaPilihanScreen(
                     modifier = Modifier.padding(bottom = 4.dp)
                 )
             }
-            items(pilihan) { chapter ->
+            items(pilihan, key = { it.id }) { chapter ->
                 Card(
                     shape = RoundedCornerShape(14.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
