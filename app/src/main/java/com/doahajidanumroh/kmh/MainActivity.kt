@@ -7,7 +7,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.calculateBottomPadding
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -165,10 +169,15 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
     Scaffold(
         bottomBar = {
             if (showBottomBar) {
+                // Tinggi 66.dp hanya untuk isi menu; inset navigation bar sistem
+                // ditambahkan di luarnya agar menu tidak terpotong saat edge-to-edge.
+                val navigationBarBottomPadding =
+                    WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
                 NavigationBar(
                     containerColor = MaterialTheme.colorScheme.surface,
                     tonalElevation = 3.dp,
-                    modifier = Modifier.height(66.dp)
+                    windowInsets = WindowInsets.navigationBars,
+                    modifier = Modifier.height(66.dp + navigationBarBottomPadding)
                 ) {
                     bottomTabs.forEach { tab ->
                         val isSelected = currentRoute == tab.route
