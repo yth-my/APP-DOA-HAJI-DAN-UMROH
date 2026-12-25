@@ -9,7 +9,6 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.calculateBottomPadding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -172,7 +171,6 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
                 // Tinggi 66.dp hanya untuk isi menu; inset navigation bar sistem
                 // ditambahkan di luarnya agar menu tidak terpotong saat edge-to-edge.
                 val navigationBarBottomPadding =
-                    WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
                 NavigationBar(
                     containerColor = MaterialTheme.colorScheme.surface,
                     tonalElevation = 3.dp,
