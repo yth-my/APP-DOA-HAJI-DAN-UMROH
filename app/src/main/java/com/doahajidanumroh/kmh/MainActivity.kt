@@ -385,7 +385,7 @@ fun DoaHajiApp(viewModel: DoaViewModel) {
             }
 
             composable("tab_cek_porsi") {
-                CekPorsiScreen()
+                CekPorsiScreen(nomorPorsiTersimpan = personalProfile?.passportNumber ?: "")
             }
 
             composable("tab_catatan") {
