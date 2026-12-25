@@ -44,9 +44,23 @@ android {
       isCrunchPngs = false
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      signingConfig = signingConfigs.getByName("release")
+      // Hanya tandatangani rilis bila keystore upload benar-benar ada
+      // (lokal: my-upload-key.jks, CI: secret KEYSTORE_BASE64).
+      // Tanpa keystore, bundleRelease tetap berhasil sebagai AAB
+      // tidak ditandatangani (belum bisa diunggah ke Play Store),
+      // sehingga build GitHub Actions tidak gagal.
+      val releaseKeystore = file(System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks")
+      if (releaseKeystore.exists()) {
+        signingConfig = signingConfigs.getByName("release")
+      }
     }
-    debug { signingConfig = signingConfigs.getByName("debugConfig") }
+    debug {
+      // debug.keystore tidak disimpan di repo. Bila tidak ada
+      // (mis. di GitHub Actions), pakai signing debug bawaan Android.
+      if (file("${rootDir}/debug.keystore").exists()) {
+        signingConfig = signingConfigs.getByName("debugConfig")
+      }
+    }
   }
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
